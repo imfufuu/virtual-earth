@@ -1,0 +1,27 @@
+{
+  "layer": "satellite",
+  "projection": "EPSG:3857",
+  "description": "Fictional exoplanet satellite imagery tile pyramid",
+  "level0": {
+    "file": "assets/images/satellite.png",
+    "width": 2880,
+    "height": 2880,
+    "note": "Original cloud-free AI-generated satellite map"
+  },
+  "level1": {
+    "directory": "assets/tiles/satellite/level-1",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "naming": "tile-{row}-{col}, row 0 = northern/top edge"
+    },
+    "sourceTileSize": 1440,
+    "tileWidth": 2880,
+    "tileHeight": 2880,
+    "composite": "assets/tiles/satellite/level-1/composite.png",
+    "compositeWidth": 5760,
+    "compositeHeight": 5760,
+    "preview": "assets/tiles/satellite/level-1/preview.jpg",
+    "method": "Level 0 evenly split into 2x2 tiles (1440px each), each tile sequentially re-submitted to TeamoRouter gpt-image-2.6-sunburst-4k-upscale for 2x AI clarification"
+  }
+}
