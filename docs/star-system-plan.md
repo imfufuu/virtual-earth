@@ -1,6 +1,6 @@
 # Aether 恒星系统 · 建设计划
 
-> 状态：**待确认，尚未执行付费生成**。单价按 **USD 0.0283 / 张** 计算。
+> 状态：**恒星系统 18 张资产已生成并接入 System 视图**；地面全景待确认。单价按 **USD 0.0283 / 张** 计算。
 
 ## 1. 系统设定
 
@@ -79,4 +79,4 @@
 
 - 资产命名：`assets/system/<planet>.png`、`assets/system/moons/<moon>.png`、`assets/system/rings/okeanos-ring.png`、`assets/sites/panoramas/<site>.jpg`。
 - 网站保持英文简约 UI；新增 System 视图与锚点入口，名称只存在于 UI / JSON，不烧录进图片。
-- 本次仅完成计划、锚点与参考裁片，**未产生上述付费图像费用**。
+- 恒星系统 18 张已生成（$0.5094）；锚点与参考裁片已完成；地面全景 12 张待确认。

@@ -1,0 +1,382 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "size": 2325,
+      "sha256": "63086714528ad2afb0953ccf417bb163b1797f2e7d14dcf4439cc13243d9c54e",
+      "preload": false
+    },
+    {
+      "path": "assets/images/climate-precipitation.png",
+      "size": 5507919,
+      "sha256": "22f1969f22022ffa625a3d611255f4d5477a0f1c36260ee317d4713d6b9332bf",
+      "preload": false
+    },
+    {
+      "path": "assets/images/climate-temperature.png",
+      "size": 3881995,
+      "sha256": "5f30ffd225d1898e97a058be61e179df375140615dc434ea6a468e18e965aea8",
+      "preload": false
+    },
+    {
+      "path": "assets/images/outline.png",
+      "size": 5241242,
+      "sha256": "1586b89d254b1024cd9e7f1f55cb3b53717757c10fe863a78da520ac86d607dd",
+      "preload": false
+    },
+    {
+      "path": "assets/images/satellite.png",
+      "size": 18323450,
+      "sha256": "2e1b9aca6eec187a5f0fbaa4f61947751e52f85a414e703c811ebe6ac1e503c7",
+      "preload": false
+    },
+    {
+      "path": "assets/sites/anchors.json",
+      "size": 2619,
+      "sha256": "aa8d6abb60c329bbfd664fbce2e2b833c83fb9df4b839c363999563c9aeb7e45",
+      "preload": false
+    },
+    {
+      "path": "assets/sites/cyclopean-sea.jpg",
+      "size": 50301,
+      "sha256": "157712d448169a796e8d9f94f2154ffbb02d8c609cfcf933aa2c9d8750ed6408",
+      "preload": false
+    },
+    {
+      "path": "assets/sites/emerald-lattice.jpg",
+      "size": 62244,
+      "sha256": "182f42ac8a57a45f79b35c26ff16b9d8115ba9a3fa19ddfe674c583082bc28b4",
+      "preload": false
+    },
+    {
+      "path": "assets/sites/forgefields.jpg",
+      "size": 83396,
+      "sha256": "ed6b3d619b942e3f3805dc80301edb08c9eb9605a602d62345ed6f3eaff3f899",
+      "preload": false
+    },
+    {
+      "path": "assets/sites/gloamwood.jpg",
+      "size": 76675,
+      "sha256": "aad480bbbcda7565bcf6934878a213fcfef89967dd6fcc681e9aaef49d4bc128",
+      "preload": false
+    },
+    {
+      "path": "assets/sites/ochre-mirror.jpg",
+      "size": 50674,
+      "sha256": "7eca1ddf5446e50d934db66d79be2574712e6c3d9b5ebb38f0aa2b76d8e807b7",
+      "preload": false
+    },
+    {
+      "path": "assets/sites/skyanvil.jpg",
+      "size": 35623,
+      "sha256": "dea6b44f781d69ccdd3bdc87efee2829fff909f793097a00618d4bb220e18290",
+      "preload": false
+    },
+    {
+      "path": "assets/system/aether.png",
+      "size": 14212521,
+      "sha256": "3a754dbd183baf92f5f6effa9ef015e1a2b55dd3dbdc902d279f3b133653b31e",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/alecto.png",
+      "size": 6224520,
+      "sha256": "dea5218adf5c4de877e6e8d60c1c2e887aafc37c4b7350a3e7977528170f515d",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/auxo.png",
+      "size": 13918433,
+      "sha256": "470e4461649074910d648a98f5f2fa1283fac23f2f261bfb215ad91d0c952708",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/carpo.png",
+      "size": 8784525,
+      "sha256": "7ec543b1e5659e4d74271e2084ba8effd2a6d3bc125da6daca62950c635439e5",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/glaucus.png",
+      "size": 5936270,
+      "sha256": "0aa55674da62f0dcb8d297659f5e721e57ca21a1f41d05ff7ce2f12a99f1bfd4",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/kedalion.png",
+      "size": 9441530,
+      "sha256": "073f323430092676b496f02e6ab8244b7521b30389014058beb92926cf2821c2",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/moros.png",
+      "size": 4326547,
+      "sha256": "55fce92f936bb9adff8e69a0f3304915a86ae395afe30ab5f16e7aea9e3de013",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/thallo.png",
+      "size": 9336895,
+      "sha256": "e4d07367029222f074d516d89afd30ba78a8ae1e52b924918795f819a7b2a787",
+      "preload": false
+    },
+    {
+      "path": "assets/system/moons/thaumas.png",
+      "size": 7095907,
+      "sha256": "8bb968e6711bbf54576ec1f88c5a5f72dcf2e4782e7b75e97dccbe247d77facf",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/boreas.png",
+      "size": 8768469,
+      "sha256": "94305ba870ccdf4781ae5dc8c28ebb71ccc57fc53a378b3ceacdbe29a2b7782d",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/cythera.png",
+      "size": 5590396,
+      "sha256": "00bc358d3b438c113705024233cf431adc11692e876806a4a9e30e3e40362382",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/erebus.png",
+      "size": 8609503,
+      "sha256": "e9e2809de3a2c312b0c6523f5c142ec191bc0b042d219f3d166ca014ee46290d",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/hephaestus.png",
+      "size": 15404443,
+      "sha256": "dee4f58b57d8c33acf51dc108524489aababdb2fdae1bb89b096225ed93858a7",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/nyx.png",
+      "size": 6457126,
+      "sha256": "a5ede9bfe836da7cba2ba70a3034983aa61404cb627fe34836932edd3928b494",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/okeanos.png",
+      "size": 5133651,
+      "sha256": "18754bf7f417b75068f9caa4cbedd11cb35d6295e8d2bcdf25ae47cd946e393d",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/tartarus.png",
+      "size": 12333787,
+      "sha256": "fd7246be4c5b3b151aa711191a98863ab6a7d792e83f528f080ba22d32f79cc3",
+      "preload": false
+    },
+    {
+      "path": "assets/system/rings/okeanos-ring.png",
+      "size": 9045996,
+      "sha256": "e28a216814f9e6fe7bed98d306debabe433dbfb2302d5898e21f8435117f5d0d",
+      "preload": false
+    },
+    {
+      "path": "assets/system/system-overview.png",
+      "size": 2928285,
+      "sha256": "1cbfeb02f7e97d5dbfe5d67216f30e55d51df96c5f9ef57d7e522dbc1ef6cdd3",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/aether.jpg",
+      "size": 68056,
+      "sha256": "8ec182e0b3f2493cb0dcf763242cdb28acef9e3559ff85eb87dfa5b66aa0908c",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/alecto.jpg",
+      "size": 9030,
+      "sha256": "9840a79df69bb69b8df9a45d220294127e254a7529a7f978270aef64c6d1a24f",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/auxo.jpg",
+      "size": 16115,
+      "sha256": "2ab5d8097ebb0e053639644bc51784dbbe97897b31fdd8e617ae4a975838ecd4",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/carpo.jpg",
+      "size": 16647,
+      "sha256": "cd0f3bd3d4141fd0bb1874794715df1e6ac28037cd978c8777b2d5c1291eb02b",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/glaucus.jpg",
+      "size": 6833,
+      "sha256": "a1d55e377d37200a0d12e21b69500420c6ce77eef01e4e1366d877f691a908f2",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/kedalion.jpg",
+      "size": 18802,
+      "sha256": "7359cc5bdbea28f900f3c368cc36f254b0b8d4bac0e89ebc8a101337574fde79",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/moros.jpg",
+      "size": 8388,
+      "sha256": "b8011d02dffe59b2fbe3009903e82fca8c5d9ea27a870dd8e5bb6dc92930af9c",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/thallo.jpg",
+      "size": 13811,
+      "sha256": "6b18b7b6d37dafe81a76c2a09fc4dc13d6ce5097e141769b0b0bd8d81c1051c9",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/moons/thaumas.jpg",
+      "size": 13222,
+      "sha256": "acc45e4f371bbb70953c29eecccaaab514a2ee99250a0400da99fb1b107a8433",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/planets/boreas.jpg",
+      "size": 33859,
+      "sha256": "696c118f8d63f568e97f85aa6b158a7c82a2f8241521fcecf451cdc82bc26af4",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/planets/cythera.jpg",
+      "size": 37318,
+      "sha256": "29f740facbedf76da63020193264c6a0c0b31cfee1d6e342a4982f46b0c29d1b",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/planets/erebus.jpg",
+      "size": 61286,
+      "sha256": "4d96be745278ac6b30d42c39deea240a8eaafaa4c64f183d9cd7ff3769b901a6",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/planets/hephaestus.jpg",
+      "size": 77741,
+      "sha256": "5807414610a44edae120118d7c83c3d6df152473b9c6bbdeada2e98573439e96",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/planets/nyx.jpg",
+      "size": 45624,
+      "sha256": "685bbcd0519dbe1a299478b90a1e832b5fdf83f7dd682eb16e7b34e0b9982394",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/planets/okeanos.jpg",
+      "size": 18544,
+      "sha256": "1b2f4a7dc9c946416a7b97c774ca4a1f2e858f47e1031716db32bafc12e34d33",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/planets/tartarus.jpg",
+      "size": 58614,
+      "sha256": "d2ffcbf6b3116ef337d0eac7319f641d4926b7a39bd83e23100ef28206f5bf80",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/rings/okeanos-ring.jpg",
+      "size": 229980,
+      "sha256": "9bf17dc51b62952d2cff0cf4c4d310f936f9d2b1c7405dd76fc22b7c55598860",
+      "preload": false
+    },
+    {
+      "path": "assets/system/web/system-overview.jpg",
+      "size": 96219,
+      "sha256": "243ca9bfa0845688d6c8d94dc8fa711b04436263210f1706ed38bfef4ca0a199",
+      "preload": false
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/composite.png",
+      "size": 44077723,
+      "sha256": "cb0e9fbbe89e2293abfc6fc1289037f5a2931dd1e9d3052adcdf4b43c338f114",
+      "preload": false
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/preview.jpg",
+      "size": 1422900,
+      "sha256": "80cbb1b916a69241bf25731de5109496f544433d5c38f50b8a3b69ec741d15e1",
+      "preload": false
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-0-0.jpg",
+      "size": 2199252,
+      "sha256": "8956c2ab94143ace1087e1b709b7c11dd46b2ab5bbbec1891aff15d1eec4555e",
+      "preload": true
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-0-0.png",
+      "size": 22267333,
+      "sha256": "eb3b190f77a81cdc6becba5f921f4f72bce51b32b0789061ca4b10e9e172f639",
+      "preload": false
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-0-1.jpg",
+      "size": 1577206,
+      "sha256": "f921e93bf20f75f04cb261ebc0c8c4f23cd7a94569eb3620dc9b7acb962e4fd6",
+      "preload": true
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-0-1.png",
+      "size": 11714218,
+      "sha256": "9d4196d776250bac772c0de80104b074242f134363633a141616412038e63347",
+      "preload": false
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-1-0.jpg",
+      "size": 1749524,
+      "sha256": "8ad6767afc4f5d45eecdc22bec9942ad40db4b541df4461adf6d405a9f858227",
+      "preload": true
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-1-0.png",
+      "size": 12473505,
+      "sha256": "4d305e83965add736ba1306f5b1d128eb1e32ab9479984332523857c16603a8f",
+      "preload": false
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-1-1.jpg",
+      "size": 1511497,
+      "sha256": "4428ab3b56ed0843c6bbd949fd3f810194fc7e8cc67bcd2128032d3f0fd7bae9",
+      "preload": true
+    },
+    {
+      "path": "assets/tiles/satellite/level-1/tile-1-1.png",
+      "size": 10602980,
+      "sha256": "a5ce2528983033df36938513b1d879408022a2fbe957fc664b3574362b63ca52",
+      "preload": false
+    },
+    {
+      "path": "assets/tiles/satellite/manifest.json",
+      "size": 1145,
+      "sha256": "012d63dbddfea2318613cbe4320680f3aee76dd0f2dc7eb4811cd7835ba6ef3d",
+      "preload": false
+    },
+    {
+      "path": "docs/star-system-plan.md",
+      "size": 5832,
+      "sha256": "5d0917fe22d85ab016a48a176b96925d904bb19376793235b04d5dfcbc54242d",
+      "preload": false
+    },
+    {
+      "path": "index.html",
+      "size": 5442304,
+      "sha256": "995a6b87a00fbc2cc48b7fe09e8dbfb1eb632c7cda742e2ebd6e13b1bfca7a18",
+      "preload": true
+    },
+    {
+      "path": "scripts/build_manifest.py",
+      "size": 1557,
+      "sha256": "87c966bb0eb83e4a08fcaa713d0757fdbfa797136b38382b714c1a198e85bc85",
+      "preload": false
+    },
+    {
+      "path": "sw.js",
+      "size": 1396,
+      "sha256": "e653c4877789ff95565cf966d29c80d6a4e619c60d260a745cfdf9d16e440bde",
+      "preload": false
+    }
+  ]
+}
