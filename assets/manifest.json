@@ -2,8 +2,14 @@
   "files": [
     {
       "path": "README.md",
-      "size": 2826,
-      "sha256": "25721d85bb97bc19b9b1b718841693a26ee967be7eb2e942d332be7f72c1b064",
+      "size": 4059,
+      "sha256": "adf84cee2880d50599b525cf944a768e68e8689a9aa8e86b3da07718e85205a9",
+      "preload": false
+    },
+    {
+      "path": "assets/height/hephaestus-height-ai.png",
+      "size": 6937194,
+      "sha256": "674bb5942e9f0503aa5bd224f6e9d45b3eb4ece42bb13720d82d83265e6566e0",
       "preload": false
     },
     {
@@ -76,6 +82,102 @@
       "path": "assets/system/aether.png",
       "size": 14212521,
       "sha256": "3a754dbd183baf92f5f6effa9ef015e1a2b55dd3dbdc902d279f3b133653b31e",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/aether.png",
+      "size": 14435,
+      "sha256": "b205ec02ddd82ae5a9f8b9addff2edb51d0d34e13097d636467a3d9eef9470bf",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/alecto.png",
+      "size": 10624,
+      "sha256": "e757b6145b8e835b131f4c815fca9e71433a99f3583ed86f7c59aa7152fb80bf",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/auxo.png",
+      "size": 15041,
+      "sha256": "29e87c016ef9ba8556e7584c942a85899664e84442f2b11d427cb2a1163465e3",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/carpo.png",
+      "size": 13798,
+      "sha256": "217185a2a495ff5b51677dac7b4a0f632e31bb9b6ddc14f1794805214553e309",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/glaucus.png",
+      "size": 9304,
+      "sha256": "5bb2ecbd7f504bdabb395ee23535ddfd9b9dc2320c11b519caa97995ef12773e",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/kedalion.png",
+      "size": 15318,
+      "sha256": "f845d5e338dedc4164e50d90b4bc29e8a76b22de08ab5da4bf7b7d7d33370d83",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/moros.png",
+      "size": 10203,
+      "sha256": "1cd96cc32b77cbc6aa40583730bd44f5e1f98f4b7896d1d83ceb71a9e013ea8d",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/thallo.png",
+      "size": 13328,
+      "sha256": "bac6db00390e39e64e04834ad9fe46110ce45093faf92c2e911f4ec34b329512",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/moons/thaumas.png",
+      "size": 12614,
+      "sha256": "a34994eac9e6bdceb2ebaa96dc28714d5d2a8eecedb038bde064500f932838bc",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/planets/boreas.png",
+      "size": 11730,
+      "sha256": "e63448f5255ea36a4da8aedd6cfff40412c040516acf10fa74e26b770c98a38c",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/planets/cythera.png",
+      "size": 13151,
+      "sha256": "f1c98359f4efdd2550337a593598229c8dba4d8a397651fdbd26c1035527abf7",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/planets/erebus.png",
+      "size": 14630,
+      "sha256": "4b8ff3a6f36735f7dd30f21bd31e95b05c6c3a1fbc7d1d9cf8523eb864a762d3",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/planets/hephaestus.png",
+      "size": 16783,
+      "sha256": "c63152b7d6bc3a65e7a2e73c9169b1a007e41b7fbbf63350fb06f2444384dd70",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/planets/nyx.png",
+      "size": 12592,
+      "sha256": "ef8c7b846c6723523368b94661c4aeaaffb59e00a5e4bcf740dde29433afe3c9",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/planets/okeanos.png",
+      "size": 9355,
+      "sha256": "9ff2fbac43f63f88c8f287192a796c5dab2fffa8b1277c8ce654240f91452def",
+      "preload": false
+    },
+    {
+      "path": "assets/system/mercator/planets/tartarus.png",
+      "size": 13242,
+      "sha256": "5705fa3cb578f5b243342e8892494a92b52cfa1a36a6a180ce7a61899540d37e",
       "preload": false
     },
     {
@@ -301,6 +403,12 @@
       "preload": false
     },
     {
+      "path": "assets/textures/height.png",
+      "size": 846116,
+      "sha256": "735cc7846eebce95de91cf22795c38907bfbb540c4b01c6d0c8f64c1d14bc9e4",
+      "preload": true
+    },
+    {
       "path": "assets/textures/outline.png",
       "size": 2548625,
       "sha256": "f4a5a769a70fe3ac57c6083725d26dd32158a1a0747992332b7894829c7c4fba",
@@ -392,8 +500,8 @@
     },
     {
       "path": "docs/star-system-plan.md",
-      "size": 7845,
-      "sha256": "597f209b57284bf269318c223c4ca106696e009049fccd6ab47784d947b883c9",
+      "size": 9177,
+      "sha256": "bdf133e0e7ff80c0a84f1d76372dd603bfc3b9cd9f54d42c3b024affb9cfadc5",
       "preload": false
     },
     {
@@ -404,8 +512,8 @@
     },
     {
       "path": "index.html",
-      "size": 47684,
-      "sha256": "5b9db1baafeb0c2c11932090bdbbc7df6841ef4ca46633e048ff4db7391b4168",
+      "size": 56365,
+      "sha256": "3b0d64a197d574916d8bbe86b68f535027f74b3c2c18a9fed8554fa5a7e61c4c",
       "preload": true
     },
     {
@@ -415,9 +523,21 @@
       "preload": false
     },
     {
+      "path": "scripts/build_sphere_textures.py",
+      "size": 2713,
+      "sha256": "6abecb01f34af37a5f3d3beadcfa8afb46ca9af1f584d604c7ddf0581a23f734",
+      "preload": false
+    },
+    {
       "path": "scripts/composite_okeanos.py",
       "size": 2833,
       "sha256": "642fb51f4515d9740f6541f35faa314889ce3172860f43fd33fec54f95132a27",
+      "preload": false
+    },
+    {
+      "path": "scripts/generate_heightmap.py",
+      "size": 3373,
+      "sha256": "7c377bab5467ae53cb563432bc2cee0f474e4afe7f69d40bae5bcea5a0445c86",
       "preload": false
     },
     {
