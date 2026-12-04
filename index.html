@@ -283,10 +283,29 @@ const starCanvas = document.createElement('canvas');
 
 const imgs = {};
 const tex = {};
-let loaded = 0;
-for (const [k, src] of Object.entries(SRC)){
+const textureEntries = Object.entries(SRC);
+let loaded = 0, failedTextures = [], appStarted = false;
+function showLoadFailure(){
+  const loading = document.getElementById('loading');
+  const spinner = loading.querySelector('.spinner');
+  if (spinner) spinner.style.display = 'none';
+  loading.querySelector('p').textContent = 'LOAD FAILED · TAP TO RETRY';
+  loading.style.cursor = 'pointer';
+  loading.onclick = () => location.reload();
+}
+function textureSettled(){
+  loaded++;
+  const label = document.querySelector('#loading p');
+  if (label) label.textContent = `LOADING ${loaded}/${textureEntries.length}`;
+  if (loaded < textureEntries.length || appStarted) return;
+  if (failedTextures.length){ showLoadFailure(); return; }
+  appStarted = true;
+  try { init(); } catch (err){ appStarted = false; console.error(err); showLoadFailure(); }
+}
+for (const [k, src] of textureEntries){
   const im = new Image();
-  im.onload = () => { if (++loaded === 4) init(); };
+  im.onload = textureSettled;
+  im.onerror = () => { failedTextures.push(k); textureSettled(); };
   im.src = src;
   imgs[k] = im;
 }
