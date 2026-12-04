@@ -104,6 +104,25 @@
     background:rgba(110,231,200,.12); color:var(--txt); font-size:12px; letter-spacing:.08em;
     padding:9px 0; border-radius:999px; cursor:pointer;}
   .openplanet:hover{background:rgba(110,231,200,.22);}
+  #pano{position:fixed; inset:0; z-index:50; background:#05070c;}
+  #panoCanvas{width:100%; height:100%; display:block; touch-action:none; cursor:grab; user-select:none;}
+  #panoCanvas.grabbing{cursor:grabbing;}
+  #panoBar{position:absolute; top:0; left:0; right:0; padding:22px 28px; display:flex;
+    justify-content:space-between; align-items:flex-start; pointer-events:none;
+    background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent);}
+  #panoBar .brand{pointer-events:none;}
+  #panoClose{pointer-events:auto; width:40px; height:40px; border-radius:50%; border:1px solid var(--line);
+    background:var(--panel); color:var(--txt); font-size:22px; cursor:pointer; backdrop-filter:blur(12px);}
+  #panoTools{position:absolute; left:50%; bottom:28px; transform:translateX(-50%); z-index:2;
+    display:flex; align-items:center; gap:6px; background:var(--panel); border:1px solid var(--line);
+    border-radius:999px; padding:6px; backdrop-filter:blur(12px);}
+  #panoTools button{appearance:none; border:0; background:transparent; color:var(--txt); min-width:38px;
+    height:38px; border-radius:999px; font-size:18px; cursor:pointer; padding:0 10px;}
+  #panoTools button:hover{background:rgba(255,255,255,.08);}
+  #panoTools .zoomval{min-width:64px; text-align:center; font-size:13px; font-variant-numeric:tabular-nums;}
+  #panoLoading{position:absolute; inset:0; display:grid; place-items:center; color:var(--dim);
+    font-size:11px; letter-spacing:.28em; pointer-events:none;}
+  @media (max-width:820px){#panoBar{padding:16px;} #panoTools{bottom:20px;}}
   body.system-active #globeBar, body.system-active .legend{display:none !important;}
   body.system-active .globe-only{display:none !important;}
   #updateBar{position:fixed; left:50%; bottom:96px; transform:translateX(-50%); z-index:30;
@@ -128,6 +147,11 @@
     .legend{left:16px; bottom:100px; width:160px;}
     .card{right:16px; top:auto; bottom:104px; width:200px;}
     .viewswitch button{padding:6px 12px;}
+    #systemBar{bottom:16px; gap:2px; padding:4px; max-width:calc(100vw - 24px);}
+    #systemBar button{min-width:32px; height:34px; padding:0 7px; font-size:14px;}
+    #systemBar #simPause, #systemBar #simSpeed{font-size:11px;}
+    #systemBar .zoomval{min-width:48px; font-size:11px;}
+    #systemBar .simtime{display:none;}
   }
 </style>
 </head>
@@ -147,6 +171,7 @@
         <div class="seg" id="viewLayers">
           <button id="planetViewBtn" class="active">Planet</button>
           <button id="systemViewBtn">System</button>
+          <button id="panoViewBtn">Ground</button>
         </div>
       </div>
       <div class="menusection globe-only">
@@ -211,10 +236,32 @@
   <button id="reloadBtn" class="hidden">Reload</button>
 </div>
 <div id="loading"><div class="spinner"></div><p>LOADING</p></div>
+
+<div id="pano" class="hidden">
+  <canvas id="panoCanvas"></canvas>
+  <div id="panoBar">
+    <div class="brand">
+      <div class="eyebrow">Hephaestus · Ground view</div>
+      <h1>The Ochre Mirror</h1>
+    </div>
+    <button id="panoClose" title="Close (Esc)">×</button>
+  </div>
+  <div id="panoLoading">LOADING PANORAMA</div>
+  <div id="panoTools">
+    <button id="panoZoomOut" title="Zoom out (−)">−</button>
+    <div class="zoomval" id="panoZoomVal">75°</div>
+    <button id="panoZoomIn" title="Zoom in (+)">+</button>
+    <button id="panoReset" title="Reset view (0)" style="font-size:12px;color:var(--dim)">Reset</button>
+  </div>
+</div>
 <div id="systemBar" class="toolbar hidden">
   <button id="simPause" title="Pause / resume simulation">❚❚ Pause</button>
   <div class="sep"></div>
-  <button id="simSpeed" title="Simulation speed">4 days/s</button>
+  <button id="simSpeed" title="Orbital simulation speed">4 days/s</button>
+  <div class="sep"></div>
+  <button id="sysZoomOut" title="Zoom out (−)">−</button>
+  <div class="zoomval" id="sysZoomVal">100%</div>
+  <button id="sysZoomIn" title="Zoom in (+)">+</button>
   <div class="sep"></div>
   <span class="simtime" id="simTime">T + 0.00 y</span>
 </div>
@@ -590,9 +637,9 @@ canvas.addEventListener('pointercancel', release);
 
 window.addEventListener('keydown', e => {
   if (e.code === 'Space'){ e.preventDefault(); toggleAuto(); }
-  else if (e.key === '0') resetView();
-  else if (e.key === '+' || e.key === '=') setZoom(zoom*1.25);
-  else if (e.key === '-') setZoom(zoom/1.25);
+  else if (e.key === '0'){ if (systemActive) setSysZoom(1); else resetView(); }
+  else if (e.key === '+' || e.key === '='){ if (systemActive) setSysZoom(sysZoom*1.25); else setZoom(zoom*1.25); }
+  else if (e.key === '-'){ if (systemActive) setSysZoom(sysZoom/1.25); else setZoom(zoom/1.25); }
   else if (e.key === 'ArrowLeft'){ spin += 0.12; dirty = true; }
   else if (e.key === 'ArrowRight'){ spin -= 0.12; dirty = true; }
   else if (e.key === 'ArrowUp'){ tilt = clamp(tilt + 0.1, -1.45, 1.45); dirty = true; }
@@ -604,6 +651,7 @@ const EARTH_RADIUS_AU = 0.000042635;
 let SYSTEM = null, STAR = null, sysDataPromise = null;
 let sysImgs = {}, sysTex = {}, systemLoaded = false, sysPromise = null;
 let simYears = 0, simSpeed = 4, simPaused = false, sysLast = performance.now();
+let visualSeconds = 0, sysZoom = 1;
 let systemActive = false, selectedPlanet = null, planetPositions = [], skyHits = [];
 
 const FALLBACK = {
@@ -909,6 +957,20 @@ function apparentMagnitude(p, dist){
 
 function hephaestusState(){ return SYSTEM ? planetState(SYSTEM[2]) : null; }
 
+// Visual spin is deliberately decoupled from orbital time: one planetary
+// hour per real second, so a 24-hour world turns once in 24 seconds.
+function bodySpin(p, s){
+  if (p.isStar) return visualSeconds*2*Math.PI/(p.rotationDays*24);
+  if (p.rotationHours === 0) return Math.atan2(s.y, s.x);
+  return visualSeconds*2*Math.PI/p.rotationHours;
+}
+
+function setSysZoom(z){
+  sysZoom = clamp(z, 0.55, 4);
+  const el = document.getElementById('sysZoomVal');
+  if (el) el.textContent = Math.round(sysZoom*100) + '%';
+}
+
 // Real sky positions seen from Hephaestus, projected through the globe camera.
 function drawSkyBodies(c){
   skyHits = [];
@@ -942,8 +1004,7 @@ function drawSkyBodies(c){
     c.fillStyle = glow;
     c.fillRect(x-r*5, y-r*5, r*10, r*10);
     const light = p.isStar ? null : toCamera(-s.x, -s.y, -s.z);
-    const spin = p.isStar ? simYears*0.08
-      : p.rotationHours ? simYears*365.25*24/p.rotationHours*2*Math.PI : 0;
+    const spin = bodySpin(p, s);
     if (p.name === 'Okeanos') drawOkeanosRings(c, x, y, r, false);
     drawSphere(c, p.name, sysTex[p.name], x, y, r, {
       spin, tilt:(p.axialTilt || 0)*Math.PI/180, light,
@@ -959,11 +1020,11 @@ function drawOrrery(){
   octx.drawImage(starCanvas, 0, 0, W, H);
   if (!SYSTEM || !STAR) return;
   const cx = W/2, cy = H/2, unit = Math.min(W, H);
-  const starR = unit*0.030;
+  const starR = unit*0.030*sysZoom;
   const view = 32*Math.PI/180, cv = Math.cos(view), sv = Math.sin(view);
   // Non-linear display radius separates the inner orbits while preserving
   // every body's physical direction, ellipse and Keplerian angular speed.
-  const displayRadius = r => (0.025 + 0.05*Math.pow(Math.max(r, 1e-6), 0.85))*unit;
+  const displayRadius = r => (0.025 + 0.05*Math.pow(Math.max(r, 1e-6), 0.85))*unit*sysZoom;
   const warp = q => {
     const rr = Math.hypot(q.x, q.y, q.z) || 1e-6;
     const f = displayRadius(rr)/rr;
@@ -999,14 +1060,13 @@ function drawOrrery(){
     const s = planetState(p);
     const dq = warp(s);
     const q = proj(dq);
-    const r = clamp(unit*p.size*0.42, unit < 500 ? 3.5 : 5, 22);
+    const r = clamp(unit*p.size*0.42*sysZoom, (unit < 500 ? 3.5 : 5)*sysZoom, 22*sysZoom);
     const light = {
       x:-dq.x,
       y:-(dq.y*cv - dq.z*sv),
       z:-(dq.y*sv + dq.z*cv)
     };
-    const spin = p.rotationHours === 0 ? Math.atan2(s.y, s.x)
-      : simYears*365.25*24/p.rotationHours*2*Math.PI;
+    const spin = bodySpin(p, s);
     if (p.name === 'Okeanos') drawOkeanosRings(octx, q.x, q.y, r, false);
     drawSphere(octx, p.name, sysTex[p.name], q.x, q.y, r, {
       spin, tilt:(p.axialTilt || 0)*Math.PI/180, light,
@@ -1097,8 +1157,13 @@ function showCard(p){
   document.getElementById('planetCard').classList.remove('hidden');
 }
 
+function closeLayersMenu(){
+  document.getElementById('layersMenu').classList.add('hidden');
+  document.getElementById('layersBtn').setAttribute('aria-expanded','false');
+}
 function setView(mode){
   systemActive = mode === 'system';
+  closeLayersMenu();
   document.getElementById('systemView').classList.toggle('hidden', !systemActive);
   document.body.classList.toggle('system-active', systemActive);
   document.getElementById('planetViewBtn').classList.toggle('active', !systemActive);
@@ -1133,6 +1198,11 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLayers(); });
 document.getElementById('planetViewBtn').addEventListener('click', () => setView('planet'));
+document.getElementById('panoViewBtn').addEventListener('click', () => {
+  document.getElementById('layersMenu').classList.add('hidden');
+  document.getElementById('layersBtn').setAttribute('aria-expanded','false');
+  openPanorama();
+});
 document.getElementById('systemViewBtn').addEventListener('click', () => setView('system'));
 document.getElementById('cardClose').addEventListener('click', () => {
   document.getElementById('planetCard').classList.add('hidden');
@@ -1148,6 +1218,36 @@ orrery.addEventListener('click', e => {
   }
   if (best) showCard(best.p);
 });
+
+document.getElementById('sysZoomIn').addEventListener('click', () => setSysZoom(sysZoom*1.25));
+document.getElementById('sysZoomOut').addEventListener('click', () => setSysZoom(sysZoom/1.25));
+orrery.addEventListener('wheel', e => {
+  e.preventDefault();
+  setSysZoom(sysZoom*Math.exp(-e.deltaY*0.0015));
+}, {passive:false});
+orrery.addEventListener('dblclick', () => setSysZoom(1));
+const sysPointers = new Map();
+let sysPinch = 0;
+function sysPointerDistance(){
+  const [a, b] = [...sysPointers.values()];
+  return Math.hypot(a.x-b.x, a.y-b.y);
+}
+orrery.addEventListener('pointerdown', e => {
+  sysPointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (sysPointers.size === 2) sysPinch = sysPointerDistance();
+});
+orrery.addEventListener('pointermove', e => {
+  if (!sysPointers.has(e.pointerId)) return;
+  sysPointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (sysPointers.size === 2 && sysPinch > 0){
+    const d = sysPointerDistance();
+    setSysZoom(sysZoom*d/sysPinch);
+    sysPinch = d;
+  }
+});
+function releaseSysPointer(e){ sysPointers.delete(e.pointerId); if (sysPointers.size < 2) sysPinch = 0; }
+orrery.addEventListener('pointerup', releaseSysPointer);
+orrery.addEventListener('pointercancel', releaseSysPointer);
 
 const SPEED_STEPS = [1, 4, 16, 64];
 document.getElementById('simPause').addEventListener('click', e => {
@@ -1180,7 +1280,7 @@ window.addEventListener('resize', () => { if (systemActive) resizeOrrery(); });
 function sysFrame(now){
   const dt = Math.min(0.05, (now - sysLast)/1000);
   sysLast = now;
-  if (!simPaused) simYears += dt*simSpeed/365.25;
+  if (!simPaused){ simYears += dt*simSpeed/365.25; visualSeconds += dt; }
   if (systemActive){
     drawOrrery();
     document.getElementById('simTime').textContent = `T + ${simYears.toFixed(2)} y`;
@@ -1190,6 +1290,181 @@ function sysFrame(now){
   requestAnimationFrame(sysFrame);
 }
 requestAnimationFrame(sysFrame);
+
+// ---- Single-point Street View-style panorama ----
+const pano = document.getElementById('pano');
+const panoCanvas = document.getElementById('panoCanvas');
+const panoLoading = document.getElementById('panoLoading');
+let panoGL = null, panoTexture = null, panoProgram = null, panoImage = null;
+let panoActive = false, panoReady = false, panoYaw = 0, panoPitch = 0, panoFov = 75;
+let panoDirty = true, panoRAF = 0, panoPointers = new Map(), panoPinch = 0;
+let panoVelX = 0, panoVelY = 0, panoLastT = 0;
+
+function initPanoGL(){
+  if (panoGL) return true;
+  const gl = panoCanvas.getContext('webgl', {antialias:false, alpha:false, powerPreference:'high-performance'});
+  if (!gl) return false;
+  const vs = `attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }`;
+  const fs = `precision highp float;
+    uniform vec2 uRes; uniform float uYaw,uPitch,uFov; uniform sampler2D uTex;
+    const float PI=3.141592653589793;
+    void main(){
+      vec2 q=gl_FragCoord.xy/uRes;
+      float t=tan(radians(uFov)*0.5);
+      vec3 d=normalize(vec3((2.*q.x-1.)*t*uRes.x/uRes.y,(2.*q.y-1.)*t,-1.));
+      float cp=cos(uPitch),sp=sin(uPitch);
+      d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);
+      float cy=cos(uYaw),sy=sin(uYaw);
+      d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);
+      float lon=atan(d.x,-d.z);
+      float lat=asin(clamp(d.y,-1.,1.));
+      vec2 uv=vec2(lon/(2.*PI)+.5,.5-lat/PI);
+      gl_FragColor=texture2D(uTex,uv);
+    }`;
+  function shader(type, src){
+    const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  try {
+    panoProgram=gl.createProgram();
+    gl.attachShader(panoProgram,shader(gl.VERTEX_SHADER,vs));
+    gl.attachShader(panoProgram,shader(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(panoProgram);
+    if (!gl.getProgramParameter(panoProgram,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(panoProgram));
+  } catch(e){ console.warn(e); panoGL=null; return false; }
+  gl.useProgram(panoProgram);
+  const buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(panoProgram,'p');
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  panoTexture=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,panoTexture);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  panoGL=gl;
+  return true;
+}
+
+function uploadPanorama(source){
+  const gl=panoGL;
+  gl.bindTexture(gl.TEXTURE_2D,panoTexture);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,source);
+  panoReady=true; panoDirty=true;
+}
+
+async function openPanorama(){
+  if (panoActive) return;
+  panoActive=true; pano.classList.remove('hidden');
+  document.getElementById('panoViewBtn').classList.add('active');
+  document.getElementById('planetViewBtn').classList.remove('active');
+  if (!initPanoGL()){ panoLoading.textContent='WEBGL UNAVAILABLE'; return; }
+  resizePano();
+  if (!panoImage){
+    panoLoading.classList.remove('hidden');
+    panoLoading.textContent='LOADING PANORAMA';
+    try {
+      const resp=await fetch('assets/panos/ochre-mirror.jpg');
+      if (!resp.ok) throw new Error('HTTP '+resp.status);
+      const total=+resp.headers.get('Content-Length')||0;
+      let blob;
+      if (resp.body && resp.body.getReader){
+        const reader=resp.body.getReader(), chunks=[]; let received=0;
+        while(true){ const {done,value}=await reader.read(); if(done)break; chunks.push(value); received+=value.length;
+          panoLoading.textContent=total ? `LOADING ${Math.round(received/total*100)}%` : `LOADING ${Math.round(received/1048576)} MB`; }
+        blob=new Blob(chunks,{type:'image/jpeg'});
+      } else blob=await resp.blob();
+      panoImage=await createImageBitmap(blob);
+      uploadPanorama(panoImage);
+      panoLoading.classList.add('hidden');
+    } catch(e){
+      panoLoading.textContent='PANORAMA UNAVAILABLE';
+      console.warn(e); return;
+    }
+  } else panoLoading.classList.add('hidden');
+  panoYaw=0; panoPitch=0; setPanoFov(75); panoDirty=true;
+  cancelAnimationFrame(panoRAF); panoRAF=requestAnimationFrame(drawPano);
+}
+function closePanorama(){
+  panoActive=false; pano.classList.add('hidden'); cancelAnimationFrame(panoRAF);
+  panoPointers.clear(); panoPinch=0; panoVelX=panoVelY=0;
+  document.getElementById('panoViewBtn').classList.remove('active');
+  document.getElementById('planetViewBtn').classList.add('active');
+}
+function resizePano(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(panoCanvas.clientWidth*dpr), h=Math.round(panoCanvas.clientHeight*dpr);
+  if (panoCanvas.width!==w || panoCanvas.height!==h){ panoCanvas.width=w; panoCanvas.height=h; panoDirty=true; }
+}
+function setPanoFov(v){
+  panoFov=clamp(v,32,100);
+  document.getElementById('panoZoomVal').textContent=Math.round(panoFov)+'°';
+  panoDirty=true;
+}
+function drawPano(now=0){
+  if (!panoActive) return;
+  panoRAF=requestAnimationFrame(drawPano);
+  resizePano();
+  if (!panoReady || !panoDirty) return;
+  const gl=panoGL;
+  gl.viewport(0,0,panoCanvas.width,panoCanvas.height); gl.useProgram(panoProgram);
+  gl.uniform2f(gl.getUniformLocation(panoProgram,'uRes'),panoCanvas.width,panoCanvas.height);
+  gl.uniform1f(gl.getUniformLocation(panoProgram,'uYaw'),panoYaw);
+  gl.uniform1f(gl.getUniformLocation(panoProgram,'uPitch'),panoPitch);
+  gl.uniform1f(gl.getUniformLocation(panoProgram,'uFov'),panoFov);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,panoTexture);
+  gl.uniform1i(gl.getUniformLocation(panoProgram,'uTex'),0);
+  gl.drawArrays(gl.TRIANGLES,0,3); panoDirty=false;
+}
+function panoDistance(){ const [a,b]=[...panoPointers.values()]; return Math.hypot(a.x-b.x,a.y-b.y); }
+panoCanvas.addEventListener('pointerdown',e=>{
+  panoCanvas.setPointerCapture(e.pointerId);
+  panoPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  panoVelX=panoVelY=0; panoLastT=performance.now();
+  panoCanvas.classList.add('grabbing');
+  if (panoPointers.size===2) panoPinch=panoDistance();
+});
+panoCanvas.addEventListener('pointermove',e=>{
+  if (!panoPointers.has(e.pointerId)) return;
+  const prev=panoPointers.get(e.pointerId);
+  panoPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if (panoPointers.size===1){
+    const now=performance.now(), dt=Math.max(.008,(now-panoLastT)/1000);
+    const scale=panoFov/Math.max(1,panoCanvas.clientHeight);
+    const dx=(e.clientX-prev.x)*scale*Math.PI/180, dy=(e.clientY-prev.y)*scale*Math.PI/180;
+    panoYaw-=dx; panoPitch=clamp(panoPitch+dy,-1.45,1.45);
+    panoVelX=.65*panoVelX+.35*dx/dt; panoVelY=.65*panoVelY+.35*dy/dt;
+    panoLastT=now; panoDirty=true;
+  } else if (panoPointers.size===2 && panoPinch>0){
+    const d=panoDistance(); setPanoFov(panoFov*panoPinch/d); panoPinch=d;
+  }
+});
+function releasePano(e){ panoPointers.delete(e.pointerId); if(panoPointers.size<2)panoPinch=0;
+  if(!panoPointers.size)panoCanvas.classList.remove('grabbing'); }
+panoCanvas.addEventListener('pointerup',releasePano);
+panoCanvas.addEventListener('pointercancel',releasePano);
+panoCanvas.addEventListener('wheel',e=>{e.preventDefault();setPanoFov(panoFov*Math.exp(e.deltaY*.001));},{passive:false});
+panoCanvas.addEventListener('dblclick',()=>{panoYaw=0;panoPitch=0;setPanoFov(75);});
+document.getElementById('panoClose').addEventListener('click',closePanorama);
+document.getElementById('panoZoomIn').addEventListener('click',()=>setPanoFov(panoFov/1.2));
+document.getElementById('panoZoomOut').addEventListener('click',()=>setPanoFov(panoFov*1.2));
+document.getElementById('panoReset').addEventListener('click',()=>{panoYaw=0;panoPitch=0;setPanoFov(75);});
+window.addEventListener('keydown',e=>{
+  if(!panoActive)return;
+  if(e.key==='Escape')closePanorama();
+  else if(e.key==='0'){panoYaw=0;panoPitch=0;setPanoFov(75);}
+  else if(e.key==='+'||e.key==='=')setPanoFov(panoFov/1.2);
+  else if(e.key==='-')setPanoFov(panoFov*1.2);
+  else if(e.key.startsWith('Arrow')){e.stopImmediatePropagation();panoDirty=true;
+    if(e.key==='ArrowLeft')panoYaw-=.08; if(e.key==='ArrowRight')panoYaw+=.08;
+    if(e.key==='ArrowUp')panoPitch=clamp(panoPitch+.08,-1.45,1.45);
+    if(e.key==='ArrowDown')panoPitch=clamp(panoPitch-.08,-1.45,1.45);
+  }
+},true);
 
 // ---- Hash-based incremental asset updates ----
 const CACHE_NAME = 'hephaestus-v1';
