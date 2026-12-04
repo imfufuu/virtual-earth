@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>无名行星 · 3D 星球展览</title>
+<title>Hephaestus · 3D Planet</title>
 <style>
   :root{
     --bg:#05070c; --panel:rgba(15,20,30,.78); --line:rgba(255,255,255,.09);
@@ -21,14 +21,8 @@
   .brand .eyebrow{font-size:11px; letter-spacing:.32em; color:var(--accent); text-transform:uppercase;}
   .brand h1{font-size:22px; font-weight:600; letter-spacing:.06em; margin-top:6px;}
   .brand h1 span{color:var(--dim); font-weight:400; font-size:14px; margin-left:10px; letter-spacing:.14em;}
-  .downloads{display:flex; gap:8px; pointer-events:auto; flex-wrap:wrap; justify-content:flex-end; max-width:440px;}
-  .downloads a{font-size:12px; color:var(--dim); text-decoration:none; border:1px solid var(--line);
-    padding:7px 12px; border-radius:999px; backdrop-filter:blur(8px); background:var(--panel); transition:.2s;}
-  .downloads a:hover{color:var(--txt); border-color:rgba(255,255,255,.25);}
   .panel{position:fixed; top:22px; left:50%; transform:translateX(-50%); z-index:6;
     display:flex; flex-direction:column; align-items:center; gap:8px;}
-  .row{display:flex; align-items:center; gap:10px;}
-  .row .lbl{font-size:11px; letter-spacing:.2em; color:var(--dim); width:64px; text-align:right;}
   .seg{display:flex; background:var(--panel); border:1px solid var(--line); border-radius:999px;
     padding:4px; backdrop-filter:blur(12px); box-shadow:0 8px 30px rgba(0,0,0,.35);}
   .seg button{appearance:none; border:0; background:transparent; color:var(--dim); font-size:13px;
@@ -55,16 +49,9 @@
   .toolbar .reset{font-size:12px; color:var(--dim); letter-spacing:.08em;}
   .toolbar .reset:hover{color:var(--txt);}
   #rotateBtn{font-size:12px; letter-spacing:.06em; color:var(--accent);}
-  .caption{position:fixed; left:28px; bottom:30px; z-index:5; max-width:330px; pointer-events:none;}
-  .caption .tag{display:inline-block; font-size:10px; letter-spacing:.26em; color:var(--accent2);
-    border:1px solid rgba(138,180,255,.3); border-radius:4px; padding:4px 8px; margin-bottom:10px;}
-  .caption h2{font-size:15px; font-weight:500; letter-spacing:.05em; margin-bottom:6px;}
-  .caption p{font-size:12px; line-height:1.75; color:var(--dim);}
-  .legend{display:none; margin-top:12px;}
+  .legend{display:none; position:fixed; left:28px; bottom:34px; width:220px; z-index:5; pointer-events:none;}
   .legend .bar{height:8px; border-radius:999px; border:1px solid rgba(255,255,255,.14);}
   .legend .labs{display:flex; justify-content:space-between; font-size:10px; color:var(--dim); margin-top:5px; letter-spacing:.12em;}
-  .hint{position:fixed; right:28px; bottom:34px; z-index:5; font-size:11px; color:var(--dim);
-    letter-spacing:.06em; pointer-events:none; text-align:right; line-height:1.9;}
   #loading{position:fixed; inset:0; z-index:20; display:flex; flex-direction:column; gap:16px;
     align-items:center; justify-content:center; background:#05070c; transition:opacity .6s;}
   #loading.hide{opacity:0; pointer-events:none;}
@@ -73,10 +60,10 @@
   @keyframes spin{to{transform:rotate(360deg);}}
   #loading p{font-size:12px; letter-spacing:.3em; color:var(--dim);}
   @media (max-width:820px){
-    .caption{display:none;} .hint{display:none;} .downloads{display:none;}
-    header{padding:16px;} .brand h1{font-size:17px;} .brand h1 span{display:none;}
-    .panel{top:auto; bottom:96px;} .row .lbl{display:none;}
+    header{padding:16px;} .brand h1{font-size:17px;}
+    .panel{top:auto; bottom:96px;}
     .seg button{padding:8px 13px; font-size:12px;}
+    .legend{left:16px; bottom:100px; width:160px;}
   }
 </style>
 </head>
@@ -85,64 +72,45 @@
 
 <header>
   <div class="brand">
-    <div class="eyebrow">Exoplanet Cartography · 3D Exhibit</div>
-    <h1>无名行星<span>UNNAMED EXOPLANET</span></h1>
+    <div class="eyebrow">Aether System · Planet 03</div>
+    <h1>Hephaestus</h1>
   </div>
-  <nav class="downloads">
-    <a href="assets/images/satellite.png" target="_blank" rel="noopener">卫星原图 ↗</a>
-    <a href="assets/images/outline.png" target="_blank" rel="noopener">线框原图 ↗</a>
-    <a href="assets/images/climate-temperature.png" target="_blank" rel="noopener">气温图 ↗</a>
-    <a href="assets/images/climate-precipitation.png" target="_blank" rel="noopener">降水图 ↗</a>
-  </nav>
 </header>
 
 <div class="panel">
-  <div class="row">
-    <span class="lbl">底图</span>
-    <div class="seg" id="baseLayers">
-      <button data-base="sat" class="active">卫星影像</button>
-      <button data-base="outline">大陆架线框</button>
-    </div>
+  <div class="seg" id="baseLayers">
+    <button data-base="sat" class="active">Satellite</button>
+    <button data-base="outline">Shelf</button>
   </div>
-  <div class="row">
-    <span class="lbl">气候叠加</span>
-    <div class="seg" id="ovLayers">
-      <button data-ov="none" class="active">无</button>
-      <button data-ov="temp">年平均气温</button>
-      <button data-ov="precip">年平均降水</button>
-    </div>
+  <div class="seg" id="ovLayers">
+    <button data-ov="none" class="active">None</button>
+    <button data-ov="temp">Temperature</button>
+    <button data-ov="precip">Precipitation</button>
   </div>
   <div class="blend" id="blend">
-    <span>叠加不透明度</span>
+    <span>Opacity</span>
     <input id="opacity" type="range" min="10" max="100" value="78">
     <output id="opacityVal">78%</output>
   </div>
-  <div class="hi" id="hiStatus">高清细节：放大至 155% 自动加载</div>
+  <div class="hi" id="hiStatus">Detail · zoom to 155%</div>
 </div>
 
-<div class="caption">
-  <div class="tag" id="capTag">TRUE-COLOR SATELLITE</div>
-  <h2 id="capTitle">卫星影像 · 无云测绘合成</h2>
-  <p id="capText">0% 云量，大陆非对称聚集。拖拽旋转星球，滚轮缩放，查看全球测绘细节。</p>
-  <div class="legend" id="legend">
-    <div class="bar" id="legendBar"></div>
-    <div class="labs"><span id="legLo">冷</span><span id="legHi">热</span></div>
-  </div>
+<div class="legend" id="legend">
+  <div class="bar" id="legendBar"></div>
+  <div class="labs"><span id="legLo">Cold</span><span id="legHi">Hot</span></div>
 </div>
 
 <div class="toolbar">
-  <button id="rotateBtn" title="暂停 / 继续自转（空格）">❚❚ 暂停自转</button>
+  <button id="rotateBtn" title="Pause / resume rotation (Space)">❚❚ Pause</button>
   <div class="sep"></div>
-  <button id="zoomOut" title="缩小 (−)">−</button>
+  <button id="zoomOut" title="Zoom out (−)">−</button>
   <div class="zoomval" id="zoomVal">100%</div>
-  <button id="zoomIn" title="放大 (+)">+</button>
+  <button id="zoomIn" title="Zoom in (+)">+</button>
   <div class="sep"></div>
-  <button class="reset" id="reset" title="复位 (0)">复位视角</button>
+  <button class="reset" id="reset" title="Reset view (0)">Reset</button>
 </div>
 
-<div class="hint">拖拽旋转 · 滚轮 / 双指缩放<br>双击复位 · 空格 暂停 / 自转 · 方向键微调</div>
-
-<div id="loading"><div class="spinner"></div><p>ASSEMBLING PLANET</p></div>
+<div id="loading"><div class="spinner"></div><p>LOADING</p></div>
 
 <script>
 const SRC = {
@@ -193,12 +161,12 @@ function setHiStatus(t){
   if (el) el.textContent = t;
 }
 function updateHiStatus(){
-  if (hiFailed){ setHiStatus('高清细节：加载失败，使用标准纹理'); return; }
+  if (hiFailed){ setHiStatus('Detail · unavailable, standard texture'); return; }
   if (!hiReady){
-    setHiStatus(tilesRequested ? `高清细节：加载中 ${tilesLoaded}/4` : '高清细节：放大至 155% 自动加载');
+    setHiStatus(tilesRequested ? `Detail · loading ${tilesLoaded}/4` : 'Detail · zoom to 155%');
     return;
   }
-  setHiStatus(zoom >= HI_ZOOM && baseMode === 'sat' ? '高清细节：使用中（5760²）' : '高清细节：已就绪，放大至 155% 启用');
+  setHiStatus(zoom >= HI_ZOOM && baseMode === 'sat' ? 'Detail · active (5760²)' : 'Detail · ready');
 }
 function requestHiTiles(){
   if (tilesRequested) return;
@@ -398,7 +366,7 @@ document.getElementById('reset').addEventListener('click', resetView);
 const rotateBtn = document.getElementById('rotateBtn');
 function toggleAuto(){
   auto = !auto;
-  rotateBtn.textContent = auto ? '❚❚ 暂停自转' : '▶ 开启自转';
+  rotateBtn.textContent = auto ? '❚❚ Pause' : '▶ Rotate';
 }
 rotateBtn.addEventListener('click', toggleAuto);
 
@@ -407,13 +375,13 @@ function setBase(m){
   document.querySelectorAll('#baseLayers button').forEach(b => b.classList.toggle('active', b.dataset.base === m));
   if (m === 'sat' && zoom >= HI_ZOOM) requestHiTiles();
   updateHiStatus();
-  updateCaption();
+  updateLegend();
 }
 function setOverlay(m){
   ovMode = m; dirty = true;
   document.querySelectorAll('#ovLayers button').forEach(b => b.classList.toggle('active', b.dataset.ov === m));
   document.getElementById('blend').classList.toggle('show', m !== 'none');
-  updateCaption();
+  updateLegend();
 }
 document.querySelectorAll('#baseLayers button').forEach(b => b.addEventListener('click', () => setBase(b.dataset.base)));
 document.querySelectorAll('#ovLayers button').forEach(b => b.addEventListener('click', () => setOverlay(b.dataset.ov)));
@@ -425,42 +393,20 @@ opacityInput.addEventListener('input', () => {
   dirty = true;
 });
 
-function updateCaption(){
-  const tag = document.getElementById('capTag');
-  const title = document.getElementById('capTitle');
-  const text = document.getElementById('capText');
+function updateLegend(){
   const legend = document.getElementById('legend');
   const bar = document.getElementById('legendBar');
   const lo = document.getElementById('legLo'), hi = document.getElementById('legHi');
-  legend.style.display = ovMode === 'none' ? 'none' : 'block';
+  if (ovMode === 'none'){ legend.style.display = 'none'; return; }
+  legend.style.display = 'block';
   if (ovMode === 'temp'){
-    tag.textContent = 'MEAN ANNUAL TEMPERATURE';
-    title.textContent = '年平均气温 · 红热蓝冷';
-    text.textContent = '气候色场与卫星底图同投影对齐，图中不含任何大陆线条；调节不透明度可对照纬度、地形与冷热分布。';
     bar.style.background = 'linear-gradient(90deg,#3b4cc0,#5f9fd6,#8fd3c7,#f4e04d,#f46d43,#a50026)';
-    lo.textContent = '寒冷'; hi.textContent = '炎热';
-  } else if (ovMode === 'precip'){
-    tag.textContent = 'MEAN ANNUAL PRECIPITATION';
-    title.textContent = '年平均降水量 · 干湿分布';
-    text.textContent = '赤道多雨、副热带干旱、山脉雨影清晰可辨；色场不含大陆板块线条，可与卫星底图叠加查看。';
-    bar.style.background = 'linear-gradient(90deg,#d9b38c,#e8e08a,#a6d96a,#41ab5d,#225ea8,#081d58)';
-    lo.textContent = '干燥'; hi.textContent = '湿润';
-  } else if (baseMode === 'outline'){
-    tag.textContent = 'CONTINENTAL SHELF OUTLINE';
-    title.textContent = '大陆架线框 · 简约地理边界';
-    text.textContent = '同一套海岸线与大陆架几何结构，无群系、无洋流、无标注。切换气候叠加可查看冷热与干湿色场。';
+    lo.textContent = 'Cold'; hi.textContent = 'Hot';
   } else {
-    tag.textContent = 'TRUE-COLOR SATELLITE';
-    title.textContent = '卫星影像 · 无云测绘合成';
-    text.textContent = '0% 云量，大陆非对称聚集。拖拽旋转星球，滚轮缩放，查看全球测绘细节。';
+    bar.style.background = 'linear-gradient(90deg,#d9b38c,#e8e08a,#a6d96a,#41ab5d,#225ea8,#081d58)';
+    lo.textContent = 'Dry'; hi.textContent = 'Wet';
   }
 }
-
-canvas.addEventListener('wheel', e => {
-  e.preventDefault();
-  setZoom(zoom * Math.exp(-e.deltaY * 0.0013));
-}, { passive:false });
-canvas.addEventListener('dblclick', resetView);
 
 const pointers = new Map();
 let pinchDist = 0, lastMoveT = 0;

@@ -1,0 +1,84 @@
+{
+  "planet": "Hephaestus",
+  "source": "assets/images/satellite.png",
+  "sites": [
+    {
+      "id": "cyclopean-sea",
+      "name": "Cyclopean Sea",
+      "anchor": {
+        "x": 0.7083,
+        "y": 0.25,
+        "crs": "EPSG:3857 normalized, origin top-left",
+        "lon": 74.99,
+        "lat": 66.51
+      },
+      "referenceCrop": "assets/sites/cyclopean-sea.jpg",
+      "artDirection": "Perfectly circular crater sea with a central island; cliff walls, deep clear water, aerial perspective."
+    },
+    {
+      "id": "gloamwood",
+      "name": "The Gloamwood",
+      "anchor": {
+        "x": 0.3757,
+        "y": 0.592,
+        "crs": "EPSG:3857 normalized, origin top-left",
+        "lon": -44.75,
+        "lat": -31.42
+      },
+      "referenceCrop": "assets/sites/gloamwood.jpg",
+      "artDirection": "Faintly bioluminescent teal-and-violet forest; twilight blue hour, wet bark, spores, no glow overload."
+    },
+    {
+      "id": "forgefields",
+      "name": "The Forgefields",
+      "anchor": {
+        "x": 0.1291,
+        "y": 0.4519,
+        "crs": "EPSG:3857 normalized, origin top-left",
+        "lon": -133.52,
+        "lat": 17.06
+      },
+      "referenceCrop": "assets/sites/forgefields.jpg",
+      "artDirection": "Obsidian-black volcanic badland with lava fissures; dusk, basalt glass, ember light, ash haze."
+    },
+    {
+      "id": "ochre-mirror",
+      "name": "The Ochre Mirror",
+      "anchor": {
+        "x": 0.625,
+        "y": 0.5833,
+        "crs": "EPSG:3857 normalized, origin top-left",
+        "lon": 45.0,
+        "lat": -28.71
+      },
+      "referenceCrop": "assets/sites/ochre-mirror.jpg",
+      "artDirection": "Red-and-ochre salt flat with crystalline veins; harsh midday sun, polygonal crust, heat shimmer."
+    },
+    {
+      "id": "skyanvil",
+      "name": "Skylanvil Plateaus",
+      "anchor": {
+        "x": 0.9153,
+        "y": 0.5493,
+        "crs": "EPSG:3857 normalized, origin top-left",
+        "lon": 149.51,
+        "lat": -17.47
+      },
+      "referenceCrop": "assets/sites/skyanvil.jpg",
+      "artDirection": "Mist-shrouded high plateaus with sheer escarpments; layered haze, monsoon clouds below the rim."
+    },
+    {
+      "id": "emerald-lattice",
+      "name": "The Emerald Lattice",
+      "anchor": {
+        "x": 0.131,
+        "y": 0.7143,
+        "crs": "EPSG:3857 normalized, origin top-left",
+        "lon": -132.84,
+        "lat": -60.84
+      },
+      "referenceCrop": "assets/sites/emerald-lattice.jpg",
+      "artDirection": "Geometric pattern of emerald lakes; late afternoon, mineral rims, precise but natural shoreline detail."
+    }
+  ]
+}
