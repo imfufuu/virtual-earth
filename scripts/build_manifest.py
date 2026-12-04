@@ -30,9 +30,9 @@ for rel in sorted(set(files)):
     with open(full, 'rb') as fh:
         for chunk in iter(lambda: fh.read(1024 * 1024), b''):
             h.update(chunk)
-    preload = rel == 'index.html' or (
-        rel.startswith('assets/tiles/satellite/level-1/tile-') and rel.endswith('.jpg')
-    )
+    # Core shell and base textures are preloaded. High-detail tiles stay
+    # on demand: they are fetched only when the viewer zooms past HI_ZOOM.
+    preload = rel == 'index.html' or rel.startswith('assets/textures/')
     entries.append({
         'path': rel,
         'size': os.path.getsize(full),

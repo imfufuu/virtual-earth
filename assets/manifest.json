@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "README.md",
-      "size": 2325,
-      "sha256": "63086714528ad2afb0953ccf417bb163b1797f2e7d14dcf4439cc13243d9c54e",
+      "size": 2826,
+      "sha256": "25721d85bb97bc19b9b1b718841693a26ee967be7eb2e942d332be7f72c1b064",
       "preload": false
     },
     {
@@ -157,9 +157,15 @@
       "preload": false
     },
     {
-      "path": "assets/system/planets/okeanos.png",
+      "path": "assets/system/planets/okeanos-body.png",
       "size": 5133651,
       "sha256": "18754bf7f417b75068f9caa4cbedd11cb35d6295e8d2bcdf25ae47cd946e393d",
+      "preload": false
+    },
+    {
+      "path": "assets/system/planets/okeanos.png",
+      "size": 1928834,
+      "sha256": "5e331498cc2b2a8b9e94e69ac1b85548f8a745c2c0578d39abb076e6c130a56d",
       "preload": false
     },
     {
@@ -178,6 +184,12 @@
       "path": "assets/system/system-overview.png",
       "size": 2928285,
       "sha256": "1cbfeb02f7e97d5dbfe5d67216f30e55d51df96c5f9ef57d7e522dbc1ef6cdd3",
+      "preload": false
+    },
+    {
+      "path": "assets/system/system.json",
+      "size": 6729,
+      "sha256": "55851fc3fad2260b92cf048b6fc4fa0155eb2cee461c9e322198bcac215bbe0d",
       "preload": false
     },
     {
@@ -266,8 +278,8 @@
     },
     {
       "path": "assets/system/web/planets/okeanos.jpg",
-      "size": 18544,
-      "sha256": "1b2f4a7dc9c946416a7b97c774ca4a1f2e858f47e1031716db32bafc12e34d33",
+      "size": 20022,
+      "sha256": "8e963ac15d51394cf48173e6c1a907f400f327f6f0d7a8c524098a9064ad3ba7",
       "preload": false
     },
     {
@@ -289,22 +301,46 @@
       "preload": false
     },
     {
+      "path": "assets/textures/outline.png",
+      "size": 2548625,
+      "sha256": "f4a5a769a70fe3ac57c6083725d26dd32158a1a0747992332b7894829c7c4fba",
+      "preload": true
+    },
+    {
+      "path": "assets/textures/precipitation.jpg",
+      "size": 406421,
+      "sha256": "17ba9d8829ab34dc900d7062c54b9ec490726d631b0fb023328a6a8aa8c59f7f",
+      "preload": true
+    },
+    {
+      "path": "assets/textures/satellite.jpg",
+      "size": 1086519,
+      "sha256": "68e758aeb88e945619a1c54975b6b6d533f390596ce8899bd5e654755eb79fb6",
+      "preload": true
+    },
+    {
+      "path": "assets/textures/temperature.jpg",
+      "size": 271521,
+      "sha256": "fa920b96d44c78bd9283ace6b44c3912490c259ab27dbaf91af37caf339e00db",
+      "preload": true
+    },
+    {
       "path": "assets/tiles/satellite/level-1/composite.png",
-      "size": 44077723,
-      "sha256": "cb0e9fbbe89e2293abfc6fc1289037f5a2931dd1e9d3052adcdf4b43c338f114",
+      "size": 42970724,
+      "sha256": "752e5c18ab221f609421a8dcc74c4f915167741f7605a2bf15a8fbf52c3b19e9",
       "preload": false
     },
     {
       "path": "assets/tiles/satellite/level-1/preview.jpg",
-      "size": 1422900,
-      "sha256": "80cbb1b916a69241bf25731de5109496f544433d5c38f50b8a3b69ec741d15e1",
+      "size": 1407263,
+      "sha256": "7baa9a42b8b85272864ffd0d2a3edecd226e42e567f01db522d988171575f965",
       "preload": false
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-0-0.jpg",
-      "size": 2199252,
-      "sha256": "8956c2ab94143ace1087e1b709b7c11dd46b2ab5bbbec1891aff15d1eec4555e",
-      "preload": true
+      "size": 2004149,
+      "sha256": "ddd924a4a5b6c39d78ca3800cf581e429a9ec764f466646a03b60c3f3061da55",
+      "preload": false
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-0-0.png",
@@ -314,9 +350,9 @@
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-0-1.jpg",
-      "size": 1577206,
-      "sha256": "f921e93bf20f75f04cb261ebc0c8c4f23cd7a94569eb3620dc9b7acb962e4fd6",
-      "preload": true
+      "size": 1419165,
+      "sha256": "45dc587a08ce52007ab700d1c668e233866a047e85c77f6d8e9467c12151a686",
+      "preload": false
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-0-1.png",
@@ -326,9 +362,9 @@
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-1-0.jpg",
-      "size": 1749524,
-      "sha256": "8ad6767afc4f5d45eecdc22bec9942ad40db4b541df4461adf6d405a9f858227",
-      "preload": true
+      "size": 1567353,
+      "sha256": "e2ce61712c5a3711c40734bbf5f201a34864ce07e41ab9be14c8a69ea748d87e",
+      "preload": false
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-1-0.png",
@@ -338,9 +374,9 @@
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-1-1.jpg",
-      "size": 1511497,
-      "sha256": "4428ab3b56ed0843c6bbd949fd3f810194fc7e8cc67bcd2128032d3f0fd7bae9",
-      "preload": true
+      "size": 1376141,
+      "sha256": "e57e6ec595a76b8428eaf4b030c7548a7b7c29cec257aa18541fca125b2dfc6c",
+      "preload": false
     },
     {
       "path": "assets/tiles/satellite/level-1/tile-1-1.png",
@@ -356,20 +392,38 @@
     },
     {
       "path": "docs/star-system-plan.md",
-      "size": 5832,
-      "sha256": "5d0917fe22d85ab016a48a176b96925d904bb19376793235b04d5dfcbc54242d",
+      "size": 7845,
+      "sha256": "597f209b57284bf269318c223c4ca106696e009049fccd6ab47784d947b883c9",
+      "preload": false
+    },
+    {
+      "path": "docs/texture-seam-diagnosis.md",
+      "size": 3438,
+      "sha256": "7ae83a5834b7df0eeb2cd28371ec7d8502664d5df58829e97c97aea05368d355",
       "preload": false
     },
     {
       "path": "index.html",
-      "size": 5442304,
-      "sha256": "995a6b87a00fbc2cc48b7fe09e8dbfb1eb632c7cda742e2ebd6e13b1bfca7a18",
+      "size": 47684,
+      "sha256": "5b9db1baafeb0c2c11932090bdbbc7df6841ef4ca46633e048ff4db7391b4168",
       "preload": true
     },
     {
       "path": "scripts/build_manifest.py",
-      "size": 1557,
-      "sha256": "87c966bb0eb83e4a08fcaa713d0757fdbfa797136b38382b714c1a198e85bc85",
+      "size": 1644,
+      "sha256": "aa30d9f5635b1e705a37af89eacc9a9d186a229de888aaa5a61633d6d473387d",
+      "preload": false
+    },
+    {
+      "path": "scripts/composite_okeanos.py",
+      "size": 2833,
+      "sha256": "642fb51f4515d9740f6541f35faa314889ce3172860f43fd33fec54f95132a27",
+      "preload": false
+    },
+    {
+      "path": "scripts/repair_seams.py",
+      "size": 4253,
+      "sha256": "b4d4dd2d215851a9fe73449974add3acc24891029b516de91c802cb65e478aa6",
       "preload": false
     },
     {

@@ -6,12 +6,12 @@ Interactive 3D exhibition of **Hephaestus**, the third planet of the fictional *
 
 ## Views
 
-- **Planet** — rotating globe with satellite / shelf base layers, temperature and precipitation overlays, and on-demand high-detail tiles.
-- **System** — animated orrery of Aether and its seven planets. Select a planet to see its portrait and moons; Hephaestus links back to the globe.
+- **Planet** — rotating globe with satellite / shelf base layers, temperature and precipitation overlays, and on-demand high-detail tiles. The sky shows the real relative positions of Aether and the other planets as seen from Hephaestus; select a point of light for its data card.
+- **System** — physics-based orrery of Aether and its seven planets. Select the central star, a planet or Okeanos to inspect its parameters; Hephaestus links back to the globe.
 
 ## Run
 
-Open `index.html` in a browser, or serve the folder with any static server. The globe works offline from the single file; system portraits and high-detail tiles load on demand.
+Open `index.html` in a browser, or serve the folder with any static server. The core textures are cached for offline use; system portraits and high-detail tiles load on demand.
 
 ## Assets
 
@@ -19,9 +19,11 @@ Open `index.html` in a browser, or serve the folder with any static server. The 
 | --- | --- |
 | `assets/images/` | Satellite map, shelf outline, temperature and precipitation fields |
 | `assets/tiles/satellite/level-1/` | AI-clarified 2 × 2 high-detail tiles, composite and manifest |
-| `assets/system/` | Aether, seven planet portraits, eight moons, Okeanos ring texture, plus web-sized copies |
+| `assets/textures/` | Web-sized base textures with repaired longitude wrap seams |
+| `assets/system/` | Aether, seven planet portraits (Okeanos with baked-in rings), eight moons, ring texture, `system.json` physical parameters, plus web-sized copies |
 | `assets/sites/` | Anchored surface locations, reference crops and `anchors.json` |
-| `docs/star-system-plan.md` | System design, asset list, cost estimate and panorama pipeline |
+| `docs/star-system-plan.md` | System design, physical model, asset list, cost estimate and panorama pipeline |
+| `docs/texture-seam-diagnosis.md` | Seam diagnosis, alignment checks and repair results |
 
 ## Incremental updates
 
@@ -37,6 +39,8 @@ Before every deploy, regenerate the manifest:
 python3 scripts/build_manifest.py
 ```
 
-## Why `index.html` is about 5.4 MB
+## Texture pipeline
 
-The globe is intentionally a single self-contained file. Its four base textures (satellite, shelf, temperature, precipitation) are embedded as base64 data URIs so the page works offline without extra requests; base64 adds roughly 33% overhead, which accounts for almost all of the size. The 5760² high-detail tiles, system portraits and site crops are **not** embedded — they load on demand. Externalizing the base textures would shrink the HTML to a few tens of KB, at the cost of the offline single-file behavior.
+The four base textures are external files under `assets/textures/`, not base64 data URIs. `scripts/repair_seams.py` reproduces the periodic longitude-wrap repair and the high-resolution tile edge blending. The original AI source images are preserved under `assets/images/` and `assets/tiles/satellite/level-1/*.png`.
+
+`assets/system/system.json` defines the physical parameters used by the orrery and the Hephaestus sky. Hephaestus receives 1.01 times Earth's insolation and remains habitable; Okeanos stays at 5.4 AU and is visible because of its size, albedo and rings rather than an artificially shortened orbit.

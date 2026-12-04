@@ -1,0 +1,280 @@
+{
+  "name": "Aether System",
+  "units": {
+    "length": "AU",
+    "mass": "M_sun",
+    "time": "Julian year"
+  },
+  "constants": {
+    "G": 39.47841760435743,
+    "earthPerSun": 332946,
+    "earthRadiusAU": 4.2635e-05
+  },
+  "star": {
+    "name": "Aether",
+    "type": "G2 V yellow dwarf",
+    "mass": 1.04,
+    "radiusSolar": 1.05,
+    "temperatureK": 5850,
+    "luminositySolar": 1.18,
+    "rotationDays": 24.8,
+    "ageGyr": 4.9,
+    "img": "assets/system/web/aether.jpg"
+  },
+  "planets": [
+    {
+      "name": "Tartarus",
+      "type": "Iron rock planet",
+      "color": "#8a7f76",
+      "img": "assets/system/web/planets/tartarus.jpg",
+      "size": 0.015,
+      "massEarth": 0.055,
+      "radiusEarth": 0.42,
+      "a": 0.39,
+      "e": 0.08,
+      "inclination": 3.2,
+      "longNode": 42,
+      "argPeri": 18,
+      "meanAnomaly": 40,
+      "rotationHours": 0,
+      "axialTilt": 2,
+      "albedo": 0.12,
+      "atmosphere": "None",
+      "moons": []
+    },
+    {
+      "name": "Cythera",
+      "type": "Cloud-shrouded hothouse",
+      "color": "#d8b58a",
+      "img": "assets/system/web/planets/cythera.jpg",
+      "size": 0.021,
+      "massEarth": 0.82,
+      "radiusEarth": 0.95,
+      "a": 0.68,
+      "e": 0.01,
+      "inclination": 1.1,
+      "longNode": 12,
+      "argPeri": 74,
+      "meanAnomaly": 95,
+      "rotationHours": -5832,
+      "axialTilt": 177.4,
+      "albedo": 0.72,
+      "atmosphere": "CO2, 92 bar",
+      "moons": []
+    },
+    {
+      "name": "Hephaestus",
+      "type": "Temperate terrestrial",
+      "color": "#5f8fd0",
+      "img": "assets/system/web/planets/hephaestus.jpg",
+      "size": 0.022,
+      "massEarth": 1.0,
+      "radiusEarth": 1.0,
+      "a": 1.08,
+      "e": 0.02,
+      "inclination": 0.4,
+      "longNode": 0,
+      "argPeri": 0,
+      "meanAnomaly": 0,
+      "rotationHours": 23.93,
+      "axialTilt": 24.2,
+      "albedo": 0.3,
+      "atmosphere": "N2/O2, 1.02 bar",
+      "surfaceTempK": 288,
+      "habitability": {
+        "insolationEarth": 1.01,
+        "equilibriumK": 256,
+        "greenhouseK": 33,
+        "meanSurfaceK": 288,
+        "liquidWater": true
+      },
+      "moons": [
+        {
+          "name": "Kedalion",
+          "img": "assets/system/web/moons/kedalion.jpg",
+          "radiusEarth": 0.24,
+          "massEarth": 0.009,
+          "aKm": 420000,
+          "phase": 20,
+          "e": 0.03,
+          "inclination": 5.1,
+          "longNode": 20,
+          "argPeri": 40
+        }
+      ]
+    },
+    {
+      "name": "Erebus",
+      "type": "Cold desert world",
+      "color": "#a08b72",
+      "img": "assets/system/web/planets/erebus.jpg",
+      "size": 0.018,
+      "massEarth": 0.18,
+      "radiusEarth": 0.58,
+      "a": 1.55,
+      "e": 0.06,
+      "inclination": 2.3,
+      "longNode": 88,
+      "argPeri": 31,
+      "meanAnomaly": 210,
+      "rotationHours": 24.6,
+      "axialTilt": 25,
+      "albedo": 0.22,
+      "atmosphere": "CO2, 0.006 bar",
+      "moons": [
+        {
+          "name": "Moros",
+          "img": "assets/system/web/moons/moros.jpg",
+          "radiusEarth": 0.05,
+          "massEarth": 2e-05,
+          "aKm": 85000,
+          "phase": 200,
+          "e": 0.01,
+          "inclination": 1.2,
+          "longNode": 80,
+          "argPeri": 10
+        }
+      ]
+    },
+    {
+      "name": "Boreas",
+      "type": "Banded gas giant",
+      "color": "#c9b18a",
+      "img": "assets/system/web/planets/boreas.jpg",
+      "size": 0.04,
+      "massEarth": 524,
+      "radiusEarth": 9.8,
+      "a": 3.0,
+      "e": 0.04,
+      "inclination": 0.8,
+      "longNode": 21,
+      "argPeri": 120,
+      "meanAnomaly": 250,
+      "rotationHours": 9.8,
+      "axialTilt": 12,
+      "albedo": 0.52,
+      "atmosphere": "H2/He",
+      "moons": [
+        {
+          "name": "Thallo",
+          "img": "assets/system/web/moons/thallo.jpg",
+          "radiusEarth": 0.16,
+          "massEarth": 0.004,
+          "aKm": 320000,
+          "phase": 10,
+          "e": 0.005,
+          "inclination": 0.4,
+          "longNode": 10,
+          "argPeri": 0
+        },
+        {
+          "name": "Auxo",
+          "img": "assets/system/web/moons/auxo.jpg",
+          "radiusEarth": 0.13,
+          "massEarth": 0.002,
+          "aKm": 480000,
+          "phase": 130,
+          "e": 0.01,
+          "inclination": 0.8,
+          "longNode": 40,
+          "argPeri": 90
+        },
+        {
+          "name": "Carpo",
+          "img": "assets/system/web/moons/carpo.jpg",
+          "radiusEarth": 0.11,
+          "massEarth": 0.0015,
+          "aKm": 700000,
+          "phase": 250,
+          "e": 0.02,
+          "inclination": 1.5,
+          "longNode": 70,
+          "argPeri": 160
+        }
+      ]
+    },
+    {
+      "name": "Okeanos",
+      "type": "Ringed giant",
+      "color": "#4f9ea8",
+      "img": "assets/system/web/planets/okeanos.jpg",
+      "size": 0.033,
+      "massEarth": 318,
+      "radiusEarth": 11.0,
+      "a": 5.4,
+      "e": 0.035,
+      "inclination": 1.5,
+      "longNode": 64,
+      "argPeri": 200,
+      "meanAnomaly": 130,
+      "rotationHours": 13.6,
+      "axialTilt": 78,
+      "albedo": 0.6,
+      "atmosphere": "H2/He with CH4",
+      "rings": {
+        "innerRadius": 1.35,
+        "outerRadius": 2.55,
+        "brightnessBoost": 1.8
+      },
+      "moons": [
+        {
+          "name": "Glaucus",
+          "img": "assets/system/web/moons/glaucus.jpg",
+          "radiusEarth": 0.08,
+          "massEarth": 0.0003,
+          "aKm": 180000,
+          "phase": 40,
+          "e": 0.003,
+          "inclination": 0.2,
+          "longNode": 30,
+          "argPeri": 0
+        },
+        {
+          "name": "Thaumas",
+          "img": "assets/system/web/moons/thaumas.jpg",
+          "radiusEarth": 0.06,
+          "massEarth": 0.0002,
+          "aKm": 240000,
+          "phase": 220,
+          "e": 0.004,
+          "inclination": 0.3,
+          "longNode": 50,
+          "argPeri": 120
+        }
+      ]
+    },
+    {
+      "name": "Nyx",
+      "type": "Outer ice dwarf",
+      "color": "#b9b4c4",
+      "img": "assets/system/web/planets/nyx.jpg",
+      "size": 0.015,
+      "massEarth": 0.03,
+      "radiusEarth": 0.22,
+      "a": 8.8,
+      "e": 0.12,
+      "inclination": 14,
+      "longNode": 140,
+      "argPeri": 60,
+      "meanAnomaly": 320,
+      "rotationHours": 18.2,
+      "axialTilt": 41,
+      "albedo": 0.45,
+      "atmosphere": "Trace N2",
+      "moons": [
+        {
+          "name": "Alecto",
+          "img": "assets/system/web/moons/alecto.jpg",
+          "radiusEarth": 0.07,
+          "massEarth": 0.0004,
+          "aKm": 90000,
+          "phase": 90,
+          "e": 0.05,
+          "inclination": 12.0,
+          "longNode": 100,
+          "argPeri": 200
+        }
+      ]
+    }
+  ]
+}
