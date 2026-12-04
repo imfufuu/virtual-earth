@@ -38,8 +38,8 @@
     },
     {
       "path": "assets/panos/ochre-mirror.jpg",
-      "size": 1910566,
-      "sha256": "a7f70f517953f1ced8aa7aac1fc0a9b79dd9e5cde99ab77a8c023eacaeee2a3b",
+      "size": 1890735,
+      "sha256": "15f06adbf695051826c6571bc22d19e841c4c674cbb63eecd98570480f25b4d7",
       "preload": false
     },
     {
@@ -518,8 +518,8 @@
     },
     {
       "path": "docs/star-system-plan.md",
-      "size": 9846,
-      "sha256": "525508872a5a8efe7efbed129f48ddf7f476fbb89828ef6b0f068623fff2781f",
+      "size": 9987,
+      "sha256": "1d6beae8798576c5179c3e9b173feac7cf79519b379cbcaa80d15796f43c98b1",
       "preload": false
     },
     {
@@ -568,6 +568,12 @@
       "path": "scripts/generate_ochre_panorama.py",
       "size": 2753,
       "sha256": "4ccd718f016435b8ae8bf6a1e525ea1ae38f03f79a98224d07e80e15c997af66",
+      "preload": false
+    },
+    {
+      "path": "scripts/repair_panorama_seam.py",
+      "size": 2509,
+      "sha256": "456237ddf066fc75043905136c5213c6cc0b7f496f18e2d8b1e84ca245167af5",
       "preload": false
     },
     {
