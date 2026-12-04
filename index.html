@@ -41,6 +41,8 @@
   .blend.show{display:flex;}
   .blend input{width:140px; accent-color:var(--accent); cursor:pointer;}
   .blend output{color:var(--txt); min-width:38px; text-align:right; font-variant-numeric:tabular-nums;}
+  .hi{font-size:11px; color:var(--dim); letter-spacing:.08em; background:var(--panel);
+    border:1px solid var(--line); border-radius:999px; padding:6px 14px; backdrop-filter:blur(12px);}
   .toolbar{position:fixed; bottom:30px; left:50%; transform:translateX(-50%); z-index:6;
     display:flex; align-items:center; gap:6px; background:var(--panel); border:1px solid var(--line);
     border-radius:999px; padding:6px; backdrop-filter:blur(12px); box-shadow:0 10px 34px rgba(0,0,0,.4);}
@@ -115,6 +117,7 @@
     <input id="opacity" type="range" min="10" max="100" value="78">
     <output id="opacityVal">78%</output>
   </div>
+  <div class="hi" id="hiStatus">高清细节：放大至 155% 自动加载</div>
 </div>
 
 <div class="caption">
@@ -171,6 +174,9 @@ let spin = 0, tilt = 0.3, spinVel = 0;
 let auto = true, dragging = false;
 let baseMode = 'sat', ovMode = 'none', overlayAlpha = 0.78;
 let geom = null, imgData = null, geomDirty = true, dirty = true;
+const HI_ZOOM = 1.55;
+const tileTex = [[null, null], [null, null]];
+let tilesRequested = false, tilesLoaded = 0, hiReady = false, hiFailed = false;
 const MAXLAT = 1.48442213;
 const PI = Math.PI;
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
@@ -181,6 +187,51 @@ function makeSampler(img){
   const x = c.getContext('2d');
   x.drawImage(img, 0, 0);
   return { w: img.width, h: img.height, d: x.getImageData(0,0,img.width,img.height).data };
+}
+function setHiStatus(t){
+  const el = document.getElementById('hiStatus');
+  if (el) el.textContent = t;
+}
+function updateHiStatus(){
+  if (hiFailed){ setHiStatus('高清细节：加载失败，使用标准纹理'); return; }
+  if (!hiReady){
+    setHiStatus(tilesRequested ? `高清细节：加载中 ${tilesLoaded}/4` : '高清细节：放大至 155% 自动加载');
+    return;
+  }
+  setHiStatus(zoom >= HI_ZOOM && baseMode === 'sat' ? '高清细节：使用中（5760²）' : '高清细节：已就绪，放大至 155% 启用');
+}
+function requestHiTiles(){
+  if (tilesRequested) return;
+  tilesRequested = true;
+  updateHiStatus();
+  for (let r = 0; r < 2; r++){
+    for (let c = 0; c < 2; c++){
+      const im = new Image();
+      im.onload = () => {
+        try { tileTex[r][c] = makeSampler(im); } catch (err) { hiFailed = true; }
+        tilesLoaded++;
+        if (tilesLoaded === 4){
+          hiReady = !hiFailed && !!(tileTex[0][0] && tileTex[0][1] && tileTex[1][0] && tileTex[1][1]);
+          dirty = true;
+        }
+        updateHiStatus();
+      };
+      im.onerror = () => {
+        hiFailed = true; tilesLoaded++;
+        updateHiStatus();
+      };
+      im.src = `assets/tiles/satellite/level-1/tile-${r}-${c}.jpg`;
+    }
+  }
+}
+function sampleBase(u, v, out){
+  if (baseMode === 'sat' && hiReady && zoom >= HI_ZOOM){
+    const x = u*2, y = v*2;
+    const c = x >= 1 ? 1 : 0, r = y >= 1 ? 1 : 0;
+    sample(tileTex[r][c], x - c, y - r, out);
+  } else {
+    sample(baseMode === 'sat' ? tex.sat : tex.out, u, v, out);
+  }
 }
 function sample(t, u, v, out){
   let x = u * t.w - 0.5;
@@ -273,7 +324,6 @@ function render(){
   if (!geom) return;
   const g = geom, d = imgData.data;
   const ct = Math.cos(tilt), st = Math.sin(tilt), cs = Math.cos(spin), ss = Math.sin(spin);
-  const baseTex = baseMode === 'sat' ? tex.sat : tex.out;
   const ovTex = ovMode === 'temp' ? tex.temp : ovMode === 'precip' ? tex.precip : null;
   const a = overlayAlpha, ia = 1 - a;
   const b = [0,0,0], o = [0,0,0];
@@ -291,7 +341,7 @@ function render(){
     const merc = 0.5 * Math.log((1 + sLat) / (1 - sLat));
     let v = 0.5 - merc / (2*PI);
     v = v < 0 ? 0 : v > 1 ? 1 : v;
-    sample(baseTex, u, v, b);
+    sampleBase(u, v, b);
     let r = b[0], gg = b[1], bl = b[2];
     if (ovTex){
       sample(ovTex, u, v, o);
@@ -338,6 +388,8 @@ function updateZoom(){ document.getElementById('zoomVal').textContent = Math.rou
 function setZoom(z){
   zoom = clamp(z, 0.55, 2.8);
   R = baseR*zoom; geomDirty = true; dirty = true; updateZoom();
+  if (zoom >= HI_ZOOM && baseMode === 'sat') requestHiTiles();
+  updateHiStatus();
 }
 document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom*1.25));
 document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom/1.25));
@@ -353,6 +405,8 @@ rotateBtn.addEventListener('click', toggleAuto);
 function setBase(m){
   baseMode = m; dirty = true;
   document.querySelectorAll('#baseLayers button').forEach(b => b.classList.toggle('active', b.dataset.base === m));
+  if (m === 'sat' && zoom >= HI_ZOOM) requestHiTiles();
+  updateHiStatus();
   updateCaption();
 }
 function setOverlay(m){

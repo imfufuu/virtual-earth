@@ -22,6 +22,12 @@
     "compositeWidth": 5760,
     "compositeHeight": 5760,
     "preview": "assets/tiles/satellite/level-1/preview.jpg",
-    "method": "Level 0 evenly split into 2x2 tiles (1440px each), each tile sequentially re-submitted to TeamoRouter gpt-image-2.6-sunburst-4k-upscale for 2x AI clarification"
+    "method": "Level 0 evenly split into 2x2 tiles (1440px each), each tile sequentially re-submitted to TeamoRouter gpt-image-2.6-sunburst-4k-upscale for 2x AI clarification",
+    "webTiles": {
+      "pattern": "assets/tiles/satellite/level-1/tile-{row}-{col}.jpg",
+      "format": "jpeg",
+      "quality": 90,
+      "note": "Web-optimized copies used by the viewer for on-demand high-detail sampling"
+    }
   }
 }
