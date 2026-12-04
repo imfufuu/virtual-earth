@@ -1455,7 +1455,7 @@ panoCanvas.addEventListener('pointermove',e=>{
     const now=performance.now(), dt=Math.max(.008,(now-panoLastT)/1000);
     const scale=panoFov/Math.max(1,panoCanvas.clientHeight);
     const dx=(e.clientX-prev.x)*scale*Math.PI/180, dy=(e.clientY-prev.y)*scale*Math.PI/180;
-    panoYaw-=dx; panoPitch=clamp(panoPitch+dy,-1.45,1.45);
+    panoYaw+=dx; panoPitch=clamp(panoPitch+dy,-1.45,1.45);
     panoVelX=.65*panoVelX+.35*dx/dt; panoVelY=.65*panoVelY+.35*dy/dt;
     panoLastT=now; panoDirty=true;
   } else if (panoPointers.size===2 && panoPinch>0){
@@ -1479,7 +1479,7 @@ window.addEventListener('keydown',e=>{
   else if(e.key==='+'||e.key==='=')setPanoFov(panoFov/1.2);
   else if(e.key==='-')setPanoFov(panoFov*1.2);
   else if(e.key.startsWith('Arrow')){e.stopImmediatePropagation();panoDirty=true;
-    if(e.key==='ArrowLeft')panoYaw-=.08; if(e.key==='ArrowRight')panoYaw+=.08;
+    if(e.key==='ArrowLeft')panoYaw+=.08; if(e.key==='ArrowRight')panoYaw-=.08;
     if(e.key==='ArrowUp')panoPitch=clamp(panoPitch+.08,-1.45,1.45);
     if(e.key==='ArrowDown')panoPitch=clamp(panoPitch-.08,-1.45,1.45);
   }
