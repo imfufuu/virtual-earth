@@ -13,6 +13,48 @@
       "preload": false
     },
     {
+      "path": "assets/icons/apple-touch-icon.png",
+      "size": 55917,
+      "sha256": "fc17d752d71b5c7c1597241f796456693368f1dc4eb44c46268b9027f20789b2",
+      "preload": false
+    },
+    {
+      "path": "assets/icons/favicon-16.png",
+      "size": 710,
+      "sha256": "a958e23fb29bc36a2900d4253ddbd6181b7913e9da92cba2922392bbb37ad170",
+      "preload": false
+    },
+    {
+      "path": "assets/icons/favicon-32.png",
+      "size": 2340,
+      "sha256": "b01f1f7e4e2c1f4d308d0e1b4068b2b391a9245a3ed833c8edcbfa569fa9e30b",
+      "preload": false
+    },
+    {
+      "path": "assets/icons/favicon.ico",
+      "size": 719,
+      "sha256": "3edc7b39b919866abb38b7c10db6e7750de174b2574ed674e2ae124e3a581e29",
+      "preload": false
+    },
+    {
+      "path": "assets/icons/icon-192.png",
+      "size": 16106,
+      "sha256": "09b67e9a4900fd4e1af2fd0f5d1c4f9ec415a2bdcae8e7f6e39259e2a2b0d12b",
+      "preload": false
+    },
+    {
+      "path": "assets/icons/icon-512.png",
+      "size": 91895,
+      "sha256": "0b41c8c416a2b9cf2b7b23d54605d2afd12ec2ce632d0a95b4f92d1ce4432375",
+      "preload": false
+    },
+    {
+      "path": "assets/icons/share.jpg",
+      "size": 92686,
+      "sha256": "a0f50b6c4380bb3f75c2bdf727c4f8c69d549b48d8d206db5f256cdbe784c35a",
+      "preload": false
+    },
+    {
       "path": "assets/images/climate-precipitation.png",
       "size": 5507919,
       "sha256": "22f1969f22022ffa625a3d611255f4d5477a0f1c36260ee317d4713d6b9332bf",
@@ -619,15 +661,27 @@
       "preload": false
     },
     {
+      "path": "favicon.ico",
+      "size": 719,
+      "sha256": "3edc7b39b919866abb38b7c10db6e7750de174b2574ed674e2ae124e3a581e29",
+      "preload": false
+    },
+    {
       "path": "index.html",
-      "size": 76301,
-      "sha256": "bc68848b23454470885ffde251c286cebc97b667896420bfb5d688be9e4e6fe3",
+      "size": 78551,
+      "sha256": "1d92d24990d2e72b50f95b38c5372826d4210e51cdd718e7ba80f5c722dd50ee",
       "preload": true
     },
     {
       "path": "scripts/build_manifest.py",
-      "size": 1644,
-      "sha256": "aa30d9f5635b1e705a37af89eacc9a9d186a229de888aaa5a61633d6d473387d",
+      "size": 1679,
+      "sha256": "293ddacabbeae8381f893203d9d0b9aa730008c8378c12e04bd22fc3cf175ce7",
+      "preload": false
+    },
+    {
+      "path": "scripts/build_share_assets.py",
+      "size": 2392,
+      "sha256": "9062caf0fc0fbae76e6e517a0c0d08b94034f22dadf3531a428f98359e4c7f30",
       "preload": false
     },
     {
@@ -688,6 +742,12 @@
       "path": "scripts/repair_seams.py",
       "size": 4253,
       "sha256": "b4d4dd2d215851a9fe73449974add3acc24891029b516de91c802cb65e478aa6",
+      "preload": false
+    },
+    {
+      "path": "site.webmanifest",
+      "size": 734,
+      "sha256": "c3a204c9a6ff28562ec8dfa385aa487367d5e35a4076f910591a6c8e160403d2",
       "preload": false
     },
     {

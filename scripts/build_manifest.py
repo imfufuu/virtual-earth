@@ -19,7 +19,7 @@ for base in ('assets', 'docs', 'scripts'):
             if rel == 'assets/manifest.json':
                 continue
             files.append(rel)
-for name in ('index.html', 'sw.js', 'README.md'):
+for name in ('index.html', 'sw.js', 'README.md', 'site.webmanifest', 'favicon.ico'):
     if os.path.exists(os.path.join(ROOT, name)):
         files.append(name)
 
