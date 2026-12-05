@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "README.md",
-      "size": 5003,
-      "sha256": "8ff320c7f6e1e9aa86e70ea28d09455f37185ebbe8871e353ae39eb194414ac9",
+      "size": 5194,
+      "sha256": "958967cdff09af23904447df49a27c089f0ac90efe9edcff6b4b1e7c51fd8e58",
       "preload": false
     },
     {
@@ -37,9 +37,39 @@
       "preload": false
     },
     {
+      "path": "assets/panos/cyclopean-sea.jpg",
+      "size": 1189024,
+      "sha256": "f324a2036337b596a5439f694ae4526ad4f0e5d89edbc18b1e2bc740bda38fc3",
+      "preload": false
+    },
+    {
+      "path": "assets/panos/emerald-lattice.jpg",
+      "size": 1541082,
+      "sha256": "9407ce6dcfbe441eacb6be39a2b38e4bf8ac64dd89a7c3f800db734b23d4f88a",
+      "preload": false
+    },
+    {
+      "path": "assets/panos/forgefields.jpg",
+      "size": 1542735,
+      "sha256": "2054d867796e01dc92bfdfc992b3a55c5200d9091cbf9eecec89bd5337baffa0",
+      "preload": false
+    },
+    {
+      "path": "assets/panos/gloamwood.jpg",
+      "size": 2412597,
+      "sha256": "30165ec051b0f463b43d20f50a336ddf15d5eabdfe31dbd3d6bc0017d44fec7c",
+      "preload": false
+    },
+    {
       "path": "assets/panos/ochre-mirror.jpg",
       "size": 1890735,
       "sha256": "15f06adbf695051826c6571bc22d19e841c4c674cbb63eecd98570480f25b4d7",
+      "preload": false
+    },
+    {
+      "path": "assets/panos/skyanvil.jpg",
+      "size": 1839740,
+      "sha256": "541f0bfa98339375c689ef18203eaa9b29268eca5d1478c40eb3a762b2e2fbec",
       "preload": false
     },
     {
@@ -505,6 +535,54 @@
       "preload": false
     },
     {
+      "path": "docs/pano-cyclopean-sea-base-prompt.md",
+      "size": 3989,
+      "sha256": "8fcac1200f42626376b4d961476935d8041156a0d30bfd24ec6df39aefb91da8",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-cyclopean-sea-refine-prompt.md",
+      "size": 3687,
+      "sha256": "a47f03f6a4b8a90c2ec6cb186d97178c945c311399efc708580ae3370c63785e",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-emerald-lattice-base-prompt.md",
+      "size": 4031,
+      "sha256": "38575c83d9b3a13ad91d33a907c8d4aade1e1f2be579e4d595553a0c08c56657",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-emerald-lattice-refine-prompt.md",
+      "size": 3711,
+      "sha256": "8fc4f9471b03237fdcd839cd0ce3d49d9c0a72ab74fc189d9e89a973899f0bd4",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-forgefields-base-prompt.md",
+      "size": 4077,
+      "sha256": "a3c2b46926258cc261758757f6172bdb3f6d9b4acb72fd6f663d24b17cc42df7",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-forgefields-refine-prompt.md",
+      "size": 3701,
+      "sha256": "83010f4e2f4536ee1695c4a7a581cd2ac54b7fdd1b1d27f4d83bb7d2a9e33ae6",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-gloamwood-base-prompt.md",
+      "size": 4174,
+      "sha256": "bb53c1eb181d056483954f743dd9a433ae7b7556939c6c179ca5bbd2e35d8cbf",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-gloamwood-refine-prompt.md",
+      "size": 3755,
+      "sha256": "84debefa8968aa2b25ff2bc2e88afb63d726653776e9a36fd2867f4cef834242",
+      "preload": false
+    },
+    {
       "path": "docs/pano-ochre-base-prompt.md",
       "size": 4488,
       "sha256": "fabb6a3ec13e32ed87bfd8082be80def2938d7d85c9e5c65922beb5924bc13b1",
@@ -517,9 +595,21 @@
       "preload": false
     },
     {
+      "path": "docs/pano-skyanvil-base-prompt.md",
+      "size": 4041,
+      "sha256": "3b3ba56650a7ab6c8427f7c14f8079bf628091633ba511ac0b5040586c33768d",
+      "preload": false
+    },
+    {
+      "path": "docs/pano-skyanvil-refine-prompt.md",
+      "size": 3706,
+      "sha256": "3bde3ff4f3315dbf2e09ef7bd26fe6b5415d10bc688410ca54cfdd21d6a31c16",
+      "preload": false
+    },
+    {
       "path": "docs/star-system-plan.md",
-      "size": 9987,
-      "sha256": "1d6beae8798576c5179c3e9b173feac7cf79519b379cbcaa80d15796f43c98b1",
+      "size": 10307,
+      "sha256": "30c7ced308a5d9090b12d0a5f15815e31123175af9d309192307139420ff9b86",
       "preload": false
     },
     {
@@ -530,8 +620,8 @@
     },
     {
       "path": "index.html",
-      "size": 70883,
-      "sha256": "68f83f07e18ffd3fd67700df266dcbe3bf48121d5eb6aabdbbbbf6d80b82ade0",
+      "size": 76301,
+      "sha256": "bc68848b23454470885ffde251c286cebc97b667896420bfb5d688be9e4e6fe3",
       "preload": true
     },
     {
@@ -571,9 +661,21 @@
       "preload": false
     },
     {
+      "path": "scripts/generate_remaining_panoramas.py",
+      "size": 16550,
+      "sha256": "a590a460599616d8f75fdaf70ead70f7fee71c9937b20f91a3bfdb984e8cf1d2",
+      "preload": false
+    },
+    {
+      "path": "scripts/mute_purple.py",
+      "size": 759,
+      "sha256": "d5ec8c009145a0107aa7c601aa39935d0ea4d05925a4aeb2a4ec00d1cd3c9282",
+      "preload": false
+    },
+    {
       "path": "scripts/repair_panorama_seam.py",
-      "size": 2509,
-      "sha256": "456237ddf066fc75043905136c5213c6cc0b7f496f18e2d8b1e84ca245167af5",
+      "size": 3185,
+      "sha256": "4be2c522f999bac41d1186f88bb3803420c6cecefa252cd37524cb648fdbd84f",
       "preload": false
     },
     {

@@ -8,7 +8,7 @@ Interactive 3D exhibition of **Hephaestus**, the third planet of the fictional *
 
 - **Planet** — rotating globe with satellite / shelf base layers, temperature and precipitation overlays, and on-demand high-detail tiles. Aether and the planets appear in the sky as small 3D spheres at their real relative positions, with phase lighting; select one for its data card.
 - **System** — physics-based orrery of Aether and its seven planets. Every body is rendered as a lightweight 3D Mercator sphere from its portrait-derived texture, with transparent space behind it. Select the central star, a planet or Okeanos to inspect its parameters. Planet spin is shown at one planetary hour per real second; wheel, pinch, buttons or keyboard zoom the system.
-- **Ground** — a single-location Street View-style photographic panorama at The Ochre Mirror. Drag to look around the full 360° × 180° sphere, scroll or pinch to zoom, double-click to reset. There are no navigation arrows or additional panorama points.
+- **Ground** — six single-location Street View-style photographic panoramas. Drag to look around the full 360° × 180° sphere, scroll or pinch to zoom, double-click to reset. A site strip switches between Cyclopean Sea, The Gloamwood, The Forgefields, The Ochre Mirror, Skylanvil Plateaus and The Emerald Lattice. A small Hephaestus globe shows the current site at its real latitude/longitude. There are no navigation arrows or additional panorama points.
 
 ## Run
 
@@ -25,7 +25,7 @@ Open `index.html` in a browser, or serve the folder with any static server. The 
 | `assets/system/` | Aether, seven planet portraits (Okeanos with baked-in rings), eight moons, ring texture, `system.json` physical parameters, plus web-sized copies |
 | `assets/system/mercator/` | Low-resolution 128×64 sphere maps derived from the portraits; originals are never modified |
 | `assets/sites/` | Anchored surface locations, reference crops and `anchors.json` |
-| `assets/panos/ochre-mirror.jpg` | 4096×2048 photographic ground panorama, loaded only when Ground is opened |
+| `assets/panos/` | Six 4096×2048 photographic ground panoramas, loaded only when Ground is opened |
 | `docs/star-system-plan.md` | System design, physical model, asset list, cost estimate and panorama pipeline |
 | `docs/texture-seam-diagnosis.md` | Seam diagnosis, alignment checks and repair results |
 | `scripts/build_sphere_textures.py` | Portrait-to-Mercator sphere texture builder |

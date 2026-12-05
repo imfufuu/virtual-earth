@@ -23,12 +23,13 @@ def pyramid_blend(a, b, mask, levels=5):
         b = cv2.resize(b, size, interpolation=cv2.INTER_AREA)
         mask = cv2.resize(mask, size, interpolation=cv2.INTER_AREA)
         ga.append(a); gb.append(b); gm.append(mask)
-    la, lb = [ga[-1]], [gb[-1]]
+    la, lb, masks = [ga[-1]], [gb[-1]], [gm[-1]]
     for i in range(levels, 0, -1):
         shape = (ga[i-1].shape[1], ga[i-1].shape[0])
         la.append(cv2.subtract(ga[i-1], cv2.resize(ga[i], shape, interpolation=cv2.INTER_LINEAR)))
         lb.append(cv2.subtract(gb[i-1], cv2.resize(gb[i], shape, interpolation=cv2.INTER_LINEAR)))
-    la, lb, masks = la[::-1], lb[::-1], gm[::-1]
+        masks.append(gm[i-1])
+    la, lb, masks = la[::-1], lb[::-1], masks[::-1]
     blended = []
     for x, y, m in zip(la, lb, masks):
         if m.ndim == 2: m = m[:,:,None]
@@ -51,6 +52,19 @@ def repair(src, dst, overlap=1024):
     out = cv2.resize(out, (w, h), interpolation=cv2.INTER_LANCZOS4)
     out = np.roll(out, -w//2, axis=1)
     Image.fromarray(out).save(dst, quality=92, subsampling=0, optimize=True, progressive=True)
+
+def repair_at(src, dst, center_x, overlap=1024):
+    """Blend an internal vertical seam, then restore the original orientation."""
+    image = Image.open(src)
+    w, h = image.size
+    shift = w//2 - center_x
+    rolled = np.roll(np.array(image.convert('RGB')), shift, axis=1)
+    tmp_in = Path('/tmp/pano-internal-in.png')
+    tmp_out = Path('/tmp/pano-internal-out.png')
+    Image.fromarray(rolled).save(tmp_in)
+    repair(tmp_in, tmp_out, overlap=overlap)
+    result = np.roll(np.array(Image.open(tmp_out)), -shift, axis=1)
+    Image.fromarray(result).save(dst, quality=92, subsampling=0, optimize=True, progressive=True)
 
 if __name__ == '__main__':
     repair(ROOT/'assets/panos/ochre-mirror.jpg', ROOT/'assets/panos/ochre-mirror.jpg')

@@ -122,7 +122,30 @@
   #panoTools .zoomval{min-width:64px; text-align:center; font-size:13px; font-variant-numeric:tabular-nums;}
   #panoLoading{position:absolute; inset:0; display:grid; place-items:center; color:var(--dim);
     font-size:11px; letter-spacing:.28em; pointer-events:none;}
-  @media (max-width:820px){#panoBar{padding:16px;} #panoTools{bottom:20px;}}
+  #panoMap{position:absolute; right:28px; top:88px; width:158px; padding:10px;
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    backdrop-filter:blur(12px); box-shadow:0 12px 34px rgba(0,0,0,.35); pointer-events:none;}
+  #panoMap .menulabel{margin-bottom:8px;}
+  #panoMap canvas{display:block; width:136px; height:136px; border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#17243a,#05070c 72%);}
+  #panoMapLabel{margin-top:8px; color:var(--txt); font-size:10px; text-align:center;
+    letter-spacing:.06em; font-variant-numeric:tabular-nums;}
+  #panoSites{position:absolute; left:50%; bottom:92px; transform:translateX(-50%);
+    display:flex; gap:6px; max-width:calc(100vw - 32px); overflow-x:auto; padding:3px;
+    scrollbar-width:none;}
+  #panoSites::-webkit-scrollbar{display:none;}
+  #panoSites button{appearance:none; border:1px solid var(--line); background:var(--panel);
+    color:var(--dim); border-radius:999px; padding:8px 13px; font-size:11px;
+    letter-spacing:.03em; white-space:nowrap; cursor:pointer; backdrop-filter:blur(12px);}
+  #panoSites button:hover{color:var(--txt); border-color:rgba(255,255,255,.2);}
+  #panoSites button.active{color:var(--txt); border-color:rgba(110,231,200,.45);
+    background:rgba(110,231,200,.14);}
+  @media (max-width:820px){
+    #panoBar{padding:16px;} #panoTools{bottom:20px;}
+    #panoMap{right:16px; top:82px; width:116px; padding:8px;}
+    #panoMap canvas{width:98px; height:98px;}
+    #panoMapLabel{font-size:9px;} #panoSites{bottom:80px; justify-content:flex-start;}
+  }
   body.system-active #globeBar, body.system-active .legend{display:none !important;}
   body.system-active .globe-only{display:none !important;}
   #updateBar{position:fixed; left:50%; bottom:96px; transform:translateX(-50%); z-index:30;
@@ -242,10 +265,16 @@
   <div id="panoBar">
     <div class="brand">
       <div class="eyebrow">Hephaestus · Ground view</div>
-      <h1>The Ochre Mirror</h1>
+      <h1 id="panoTitle">The Ochre Mirror</h1>
     </div>
     <button id="panoClose" title="Close (Esc)">×</button>
   </div>
+  <div id="panoMap">
+    <div class="menulabel">Hephaestus · location</div>
+    <canvas id="panoMapCanvas" width="160" height="160"></canvas>
+    <div id="panoMapLabel">28.71°S · 45.00°E</div>
+  </div>
+  <div id="panoSites"></div>
   <div id="panoLoading">LOADING PANORAMA</div>
   <div id="panoTools">
     <button id="panoZoomOut" title="Zoom out (−)">−</button>
@@ -1317,7 +1346,17 @@ const panoLoading = document.getElementById('panoLoading');
 let panoGL = null, panoTexture = null, panoProgram = null, panoImage = null;
 let panoActive = false, panoReady = false, panoYaw = 0, panoPitch = 0, panoFov = 75;
 let panoDirty = true, panoRAF = 0, panoPointers = new Map(), panoPinch = 0;
-let panoVelX = 0, panoVelY = 0, panoLastT = 0;
+let panoVelX = 0, panoVelY = 0, panoLastT = 0, panoLoadToken = 0, panoAbort = null;
+const PANO_SITES = [
+  {id:'cyclopean-sea', name:'Cyclopean Sea', lat:66.51, lon:74.99},
+  {id:'gloamwood', name:'The Gloamwood', lat:-31.42, lon:-44.75},
+  {id:'forgefields', name:'The Forgefields', lat:17.06, lon:-133.52},
+  {id:'ochre-mirror', name:'The Ochre Mirror', lat:-28.71, lon:45},
+  {id:'skyanvil', name:'Skylanvil Plateaus', lat:-17.47, lon:149.51},
+  {id:'emerald-lattice', name:'The Emerald Lattice', lat:-60.84, lon:-132.84}
+];
+let panoSite = PANO_SITES.find(s => s.id === 'ochre-mirror');
+const panoFile = site => `assets/panos/${site.id}.jpg`;
 
 function initPanoGL(){
   if (panoGL) return true;
@@ -1376,33 +1415,97 @@ function uploadPanorama(source){
   panoReady=true; panoDirty=true;
 }
 
-async function openPanorama(){
-  if (panoActive) return;
-  panoActive=true; pano.classList.remove('hidden');
-  document.getElementById('panoViewBtn').classList.add('active');
-  document.getElementById('planetViewBtn').classList.remove('active');
+function formatLatLon(lat, lon){
+  return `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} · ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
+}
+function drawPanoMap(site){
+  const c=document.getElementById('panoMapCanvas'), x=c.getContext('2d');
+  const w=c.width, h=c.height, cx=w/2, cy=h/2, r=w*0.45;
+  const image=x.createImageData(w,h), d=image.data;
+  const spin=site.lon*Math.PI/180, tilt=-site.lat*Math.PI/180;
+  const ct=Math.cos(tilt), st=Math.sin(tilt), cs=Math.cos(spin), ss=Math.sin(spin);
+  const lx=-0.45, ly=0.65, lz=1, ll=Math.hypot(lx,ly,lz);
+  const rgb=[0,0,0];
+  for (let py=0; py<h; py++) for (let px=0; px<w; px++){
+    const nx=(px+.5-cx)/r, ny=-(py+.5-cy)/r, r2=nx*nx+ny*ny, i=(py*w+px)*4;
+    if (r2>1){ d[i+3]=0; continue; }
+    const nz=Math.sqrt(1-r2);
+    const y1=ny*ct-nz*st, z1=ny*st+nz*ct;
+    const x2=nx*cs+z1*ss, z2=-nx*ss+z1*cs;
+    let lat=Math.asin(Math.max(-1,Math.min(1,y1)));
+    lat=Math.max(-MAXLAT,Math.min(MAXLAT,lat));
+    const lon=Math.atan2(x2,z2), u=(lon+PI)/(2*PI);
+    const sl=Math.sin(lat), merc=.5*Math.log((1+sl)/(1-sl));
+    const v=Math.max(0,Math.min(1,.5-merc/(2*PI)));
+    if (tex.sat) sample(tex.sat,u,v,rgb); else { rgb[0]=30;rgb[1]=50;rgb[2]=70; }
+    const shade=.42+.58*Math.max(0,(nx*lx+ny*ly+nz*lz)/ll);
+    d[i]=rgb[0]*shade; d[i+1]=rgb[1]*shade; d[i+2]=rgb[2]*shade; d[i+3]=255;
+  }
+  x.putImageData(image,0,0);
+  x.beginPath(); x.arc(cx,cy,r,0,2*PI); x.strokeStyle='rgba(138,180,255,.4)'; x.lineWidth=1.5; x.stroke();
+  x.beginPath(); x.arc(cx,cy,10,0,2*PI); x.fillStyle='rgba(5,10,18,.55)'; x.fill();
+  x.lineWidth=2; x.strokeStyle='#e8fff8'; x.stroke();
+  x.beginPath(); x.arc(cx,cy,3.5,0,2*PI); x.fillStyle='#6ee7c8'; x.fill();
+  document.getElementById('panoMapLabel').textContent=formatLatLon(site.lat,site.lon);
+}
+function buildPanoSites(){
+  const el=document.getElementById('panoSites');
+  el.innerHTML='';
+  for (const site of PANO_SITES){
+    const b=document.createElement('button');
+    b.textContent=site.name.replace(/^The /,'');
+    b.dataset.site=site.id;
+    b.addEventListener('click',()=>openPanorama(site.id));
+    el.appendChild(b);
+  }
+}
+function updatePanoSiteUI(){
+  document.getElementById('panoTitle').textContent=panoSite.name;
+  for (const b of document.getElementById('panoSites').children)
+    b.classList.toggle('active',b.dataset.site===panoSite.id);
+  drawPanoMap(panoSite);
+}
+async function openPanorama(siteId){
+  const next=PANO_SITES.find(s=>s.id===siteId)||panoSite;
+  const changed=!panoImage || next.id!==panoSite.id;
+  panoSite=next;
+  if (!panoActive){
+    panoActive=true; pano.classList.remove('hidden');
+    document.getElementById('panoViewBtn').classList.add('active');
+    document.getElementById('planetViewBtn').classList.remove('active');
+  }
+  if (!document.getElementById('panoSites').children.length) buildPanoSites();
+  updatePanoSiteUI();
   if (!initPanoGL()){ panoLoading.textContent='WEBGL UNAVAILABLE'; return; }
   resizePano();
-  if (!panoImage){
+  if (changed){
+    panoLoadToken++;
+    if (panoAbort) panoAbort.abort();
+    panoAbort=new AbortController();
+    if (panoImage){ panoImage.close(); panoImage=null; }
+    panoReady=false;
     panoLoading.classList.remove('hidden');
     panoLoading.textContent='LOADING PANORAMA';
+    const token=panoLoadToken;
     try {
-      const resp=await fetch('assets/panos/ochre-mirror.jpg');
+      const resp=await fetch(panoFile(panoSite),{signal:panoAbort.signal});
       if (!resp.ok) throw new Error('HTTP '+resp.status);
       const total=+resp.headers.get('Content-Length')||0;
       let blob;
       if (resp.body && resp.body.getReader){
         const reader=resp.body.getReader(), chunks=[]; let received=0;
         while(true){ const {done,value}=await reader.read(); if(done)break; chunks.push(value); received+=value.length;
-          panoLoading.textContent=total ? `LOADING ${Math.round(received/total*100)}%` : `LOADING ${Math.round(received/1048576)} MB`; }
+          if (token===panoLoadToken) panoLoading.textContent=total ? `LOADING ${Math.round(received/total*100)}%` : `LOADING ${Math.round(received/1048576)} MB`; }
         blob=new Blob(chunks,{type:'image/jpeg'});
       } else blob=await resp.blob();
-      panoImage=await createImageBitmap(blob);
+      const bitmap=await createImageBitmap(blob);
+      if (token!==panoLoadToken){ bitmap.close(); return; }
+      panoImage=bitmap;
       uploadPanorama(panoImage);
       panoLoading.classList.add('hidden');
     } catch(e){
-      panoLoading.textContent='PANORAMA UNAVAILABLE';
-      console.warn(e); return;
+      if (e.name!=='AbortError' && token===panoLoadToken){ panoLoading.textContent='PANORAMA UNAVAILABLE'; console.warn(e); }
+      return;
     }
   } else panoLoading.classList.add('hidden');
   panoYaw=0; panoPitch=0; setPanoFov(75); panoDirty=true;
@@ -1410,6 +1513,7 @@ async function openPanorama(){
 }
 function closePanorama(){
   panoActive=false; pano.classList.add('hidden'); cancelAnimationFrame(panoRAF);
+  panoLoadToken++; if (panoAbort) panoAbort.abort();
   panoPointers.clear(); panoPinch=0; panoVelX=panoVelY=0;
   document.getElementById('panoViewBtn').classList.remove('active');
   document.getElementById('planetViewBtn').classList.add('active');
