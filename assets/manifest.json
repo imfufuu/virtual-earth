@@ -44,20 +44,20 @@
     },
     {
       "path": "assets/panos/emerald-lattice.jpg",
-      "size": 1541082,
-      "sha256": "9407ce6dcfbe441eacb6be39a2b38e4bf8ac64dd89a7c3f800db734b23d4f88a",
+      "size": 1871344,
+      "sha256": "8342ddfbe580c4bcfd0e4cf883d397f60f850026f229f879204971253d57345a",
       "preload": false
     },
     {
       "path": "assets/panos/forgefields.jpg",
-      "size": 1542735,
-      "sha256": "2054d867796e01dc92bfdfc992b3a55c5200d9091cbf9eecec89bd5337baffa0",
+      "size": 1814286,
+      "sha256": "c6a9ef4cbdf21d7e02c0aa7c3f795b9b9108e1f76f80bed81608491a6f688614",
       "preload": false
     },
     {
       "path": "assets/panos/gloamwood.jpg",
-      "size": 2412597,
-      "sha256": "30165ec051b0f463b43d20f50a336ddf15d5eabdfe31dbd3d6bc0017d44fec7c",
+      "size": 3146728,
+      "sha256": "2f095f28bb481aa5a894066c0c075a7ff11ae4072b6b1a86c557e7556be946a9",
       "preload": false
     },
     {
@@ -68,8 +68,8 @@
     },
     {
       "path": "assets/panos/skyanvil.jpg",
-      "size": 1839740,
-      "sha256": "541f0bfa98339375c689ef18203eaa9b29268eca5d1478c40eb3a762b2e2fbec",
+      "size": 2156297,
+      "sha256": "1edeee485133eb298fb4a259baa69ada6848e63a185eacf2a23c87680e9080c1",
       "preload": false
     },
     {
@@ -608,8 +608,8 @@
     },
     {
       "path": "docs/star-system-plan.md",
-      "size": 10307,
-      "sha256": "30c7ced308a5d9090b12d0a5f15815e31123175af9d309192307139420ff9b86",
+      "size": 10668,
+      "sha256": "7066ece8300e27ed8109a90d6ee183b6e3b326df2119be62c113f0c84f5225b1",
       "preload": false
     },
     {
@@ -662,8 +662,14 @@
     },
     {
       "path": "scripts/generate_remaining_panoramas.py",
-      "size": 16550,
-      "sha256": "a590a460599616d8f75fdaf70ead70f7fee71c9937b20f91a3bfdb984e8cf1d2",
+      "size": 16958,
+      "sha256": "89a7401cfbeb6df815c73b25747de5be20eda7e351ed5a6311d7eb463a66b94f",
+      "preload": false
+    },
+    {
+      "path": "scripts/level_panorama.py",
+      "size": 1626,
+      "sha256": "21713fbe1e046c5fd0aed670bc3dade25af74a2feb90fc3f8e2983c67395f9ac",
       "preload": false
     },
     {

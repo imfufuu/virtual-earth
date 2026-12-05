@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from finish_panorama import finish
 from repair_panorama_seam import repair, repair_at
 from mute_purple import mute
+from level_panorama import level
 
 MODEL = "gemini-3-pro-image"
 URL = f"https://api.teamorouter.com/v1beta/models/{MODEL}:generateContent"
@@ -23,6 +24,15 @@ SEAM_PIPELINE = {
     "emerald-lattice":[("wrap",1024),("at",1024,1024)]
 }
 WORK.mkdir(exist_ok=True)
+# Eye-level row in each generated 4096×2048 plate. These values were checked
+# in four viewing directions; levelling prevents the ground plane from
+# rendering as a basin around the viewer.
+LEVEL_HORIZON = {
+    "gloamwood": 840,
+    "forgefields": 650,
+    "skyanvil": 700,
+    "emerald-lattice": 820,
+}
 
 SITES = {
 "cyclopean-sea": {
@@ -119,6 +129,7 @@ def generate(sid):
         if step[0]=="wrap": repair(final,final,overlap=step[1])
         else: repair_at(final,final,step[1],overlap=step[2])
     if sid == "gloamwood": mute(final,final)
+    if sid in LEVEL_HORIZON: level(final, final, LEVEL_HORIZON[sid])
     return sid, final.stat().st_size
 
 if __name__=="__main__":
